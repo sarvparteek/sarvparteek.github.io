@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxies as standard crayons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060b14;--panel:#0f1a2e;--line:#22324f;--ink:#e9eef5;--mute:#a3b4cf;--em:#ff7a3d;--gold:#ffc46b;--ice:#8fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif;padding:16px}
+main{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.pan{background:var(--panel);border-radius:14px;padding:18px}
+h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+canvas{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;background:#02050b;touch-action:none;cursor:grab}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:500 13px "Inter Tight",sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.tabs button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#160700}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.ctl{display:grid;gap:4px;margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px}
+.ctl output{font-family:"IBM Plex Mono",monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--em);height:28px}
+.scale{display:flex;align-items:center;gap:8px;font:12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:10px}
+.scale i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#2b59c3,#f2f2f2,#d1342f)}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font:11px "IBM Plex Mono",monospace}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.read div{font-size:12px;color:var(--mute)}.read b{display:block;font:500 20px "IBM Plex Mono",monospace;color:var(--ink)}
+.note{grid-column:1/-1;color:var(--mute);font-size:12px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style></head><body>
+<main>
+<div class="pan">
+  <h3>A patch of sky full of red galaxies</h3>
+  <p class="sub">Each galaxy's true colour is predictable, so any extra redness is dust. Drag the dust cloud around.</p>
+  <div class="tabs" role="group"><button data-v="see" aria-pressed="true">What we see</button><button data-v="map" aria-pressed="false">Dust we recover</button><button data-v="true" aria-pressed="false">The real dust</button></div>
+  <canvas id="cv" aria-label="Sky patch with galaxies and a draggable dust cloud"></canvas>
+  <div class="scale"><span>0</span><i></i><span>0.3 mag of reddening</span></div>
+</div>
+<div class="pan">
+  <div class="ctl"><label for="n">Galaxies in this patch <output id="o-n"></output></label><input id="n" type="range" min="200" max="12000" step="100" value="3000"></div>
+  <div class="ctl"><label for="amp">Thickness of the cloud <output id="o-amp"></output></label><input id="amp" type="range" min="0" max=".3" step=".01" value=".18"></div>
+  <div class="ctl"><label for="wid">Size of the cloud <output id="o-wid"></output></label><input id="wid" type="range" min=".06" max=".3" step=".01" value=".14"></div>
+  <h3 style="margin-top:6px">Extra redness of each galaxy</h3>
+  <svg id="hist" viewBox="0 0 360 160"></svg>
+  <div class="read"><div><b id="r-err"></b>typical error per map pixel</div><div><b id="r-per"></b>galaxies per map pixel</div></div>
+  <p class="sub" style="margin-top:12px">One galaxy is a noisy measurement. Averaging many in each pixel beats the noise down, which is why millions of DESI galaxies make a sharp map.</p>
+</div>
+<p class="note">Illustration with simulated galaxies: each has a measurement scatter of 0.06 mag in g−r. Not DESI data.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d');
+let view='see',G=[],cx=.62,cy=.45,seed=3;
+const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(6.283*rnd());
+const NX=24,NY=12,SIG=.06;
+function gen(){seed=3;const n=+$('n').value;G=Array.from({length:n},()=>({u:rnd(),v:rnd(),e:gauss()*SIG}))}
+const dust=(u,v)=>{const A=+$('amp').value,W=+$('wid').value;return A*Math.exp(-((u-cx)**2*4+(v-cy)**2)/(2*W*W))+.6*A*Math.exp(-((u-cx+.28)**2*4+(v-cy-.2)**2)/(2*(W*.7)**2))};
+const cmap=t=>{t=Math.max(0,Math.min(1,t/.3));const a=[43,89,195],m=[242,242,242],b=[209,52,47];return t<.5?a.map((v,i)=>Math.round(v+(m[i]-v)*t*2)):m.map((v,i)=>Math.round(v+(b[i]-v)*(t-.5)*2))};
+function draw(){
+  const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=w/2;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);
+  x.fillStyle='#02050b';x.fillRect(0,0,w,h);
+  $('o-n').textContent=(+$('n').value).toLocaleString();$('o-amp').textContent=(+$('amp').value).toFixed(2);$('o-wid').textContent=(+$('wid').value).toFixed(2);
+  const obs=G.map(g=>dust(g.u,g.v)+g.e);
+  if(view==='see'){G.forEach((g,i)=>{const c=cmap(obs[i]);x.fillStyle=`rgb(${c})`;x.beginPath();x.ellipse(g.u*w,g.v*h,2.4,1.6,(g.u*40)%3,0,6.283);x.fill()})}
+  else{const S=new Float32Array(NX*NY),N=new Uint32Array(NX*NY);
+    G.forEach((g,i)=>{const k=Math.min(NY-1,g.v*NY|0)*NX+Math.min(NX-1,g.u*NX|0);S[k]+=obs[i];N[k]++});
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i,val=view==='map'?(N[k]?S[k]/N[k]:0):dust((i+.5)/NX,(j+.5)/NY);x.fillStyle=`rgb(${cmap(val)})`;x.fillRect(i*w/NX,j*h/NY,w/NX+.6,h/NY+.6)}}
+  x.strokeStyle='rgba(255,196,107,.85)';x.setLineDash([5,5]);x.lineWidth=1.5;const W=+$('wid').value;
+  x.beginPath();x.ellipse(cx*w,cy*h,W*w/2*1.4,W*h*1.4,0,0,6.283);x.stroke();x.setLineDash([]);
+  x.fillStyle='rgba(255,196,107,.95)';x.font='12px Inter Tight, sans-serif';x.fillText('drag me',cx*w-22,cy*h+4);
+  // histogram
+  let hb=new Array(40).fill(0);obs.forEach(o=>{const b=Math.floor((o+.15)/.6*40);if(b>=0&&b<40)hb[b]++});const mx=Math.max(...hb,1);
+  let s='';hb.forEach((c,i)=>{const bh=c/mx*120,col=cmap(-.15+(i+.5)/40*.6);s+=`<rect x="${10+i*8.5}" y="${130-bh}" width="7.5" height="${bh}" fill="rgb(${col})"/>`});
+  s+=`<line x1="10" x2="350" y1="130" y2="130" stroke="#22324f"/>`;[-.1,0,.1,.2,.3,.4].forEach(v=>s+=`<text x="${10+(v+.15)/.6*340}" y="148" text-anchor="middle">${v}</text>`);
+  $('hist').innerHTML=s;
+  const per=G.length/(NX*NY);$('r-per').textContent=Math.round(per);$('r-err').textContent='±'+(SIG/Math.sqrt(per)).toFixed(3);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
+$('n').addEventListener('input',()=>{gen();draw()});['amp','wid'].forEach(k=>$(k).addEventListener('input',draw));
+let drag=false;const mv=e=>{const r=cv.getBoundingClientRect();cx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));cy=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));draw()};
+cv.addEventListener('pointerdown',e=>{drag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}mv(e)});cv.addEventListener('pointermove',e=>drag&&mv(e));['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=false));
+gen();const ro=new ResizeObserver(draw);ro.observe(cv);
+}
+</script>
+<script>{const _p=()=>parent.postMessage({vizH:document.querySelector("main").offsetHeight+34},"*");new ResizeObserver(_p).observe(document.body);addEventListener("load",_p)}</script>
+</body></html>

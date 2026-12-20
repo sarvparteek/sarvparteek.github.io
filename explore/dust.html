@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dust and the extinction curve</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060b14;--panel:#0f1a2e;--line:#22324f;--ink:#e9eef5;--mute:#a3b4cf;--em:#ff7a3d;--gold:#ffc46b;--ice:#8fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif;padding:16px}
+main{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+.pan{background:var(--panel);border-radius:14px;padding:18px}
+h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{text-align:center;font-size:13px;color:var(--mute)}
+.st canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:#02050b}
+.ctl{display:grid;gap:4px;margin-top:16px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px}
+.ctl output{font-family:"IBM Plex Mono",monospace;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--em);height:28px}
+.q{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.q button{font:500 13px "Inter Tight",sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.q button:hover{border-color:var(--em)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.read div{font-size:12px;color:var(--mute)}
+.read b{display:block;font:500 20px "IBM Plex Mono",monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mute);font:12px "IBM Plex Mono",monospace}
+.right{display:grid;gap:16px}
+.note{grid-column:1/-1;color:var(--mute);font-size:12px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style></head><body>
+<main>
+<div class="pan">
+  <h3>The same star, with and without dust</h3>
+  <p class="sub">Dust dims blue light more than red. How much more is set by the grains, through R(V).</p>
+  <div class="stars">
+    <div class="st"><canvas id="s0"></canvas>No dust</div>
+    <div class="st"><canvas id="s1"></canvas>Through dust</div>
+  </div>
+  <div class="ctl"><label for="ebv">Amount of dust, E(B−V) <output id="o-ebv"></output></label><input id="ebv" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+  <div class="ctl"><label for="rv">Grain type, R(V) <output id="o-rv"></output></label><input id="rv" type="range" min="2.3" max="5.5" step="0.05" value="3.1">
+    <div class="q"><button data-r="2.9">2.9 (DESI mode)</button><button data-r="3.1">3.1 (standard)</button><button data-r="3.4">3.4 (DESI mode)</button><button data-r="5">5 (dense cloud)</button></div></div>
+  <div class="read">
+    <div><b id="r-av"></b>mag dimmer in V</div>
+    <div><b id="r-tv"></b>of V light gets through</div>
+    <div><b id="r-ratio"></b>E(g−r) / E(g−W1)</div>
+  </div>
+</div>
+<div class="right">
+  <div class="pan"><h3>The extinction curve</h3><p class="sub">How strongly dust dims each wavelength, relative to V. Orange: your R(V). Dashed: R(V) = 3.1.</p><svg id="curve" viewBox="0 0 640 300"></svg></div>
+  <div class="pan"><h3>Light that gets through, in DESI and WISE bands</h3><p class="sub">The ratios between these bands are what reveal R(V).</p><svg id="bars" viewBox="0 0 640 190"></svg></div>
+</div>
+<p class="note">Extinction from the Cardelli, Clayton &amp; Mathis (1989) law, extrapolated slightly beyond its range for W1 and W2. Band wavelengths are effective values.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const ccm=(lam,R)=>{const x=1/lam;let a,b;
+  if(x<1.1){a=.574*x**1.61;b=-.527*x**1.61}
+  else if(x<=3.3){const y=x-1.82;a=1+.17699*y-.50447*y**2-.02427*y**3+.72085*y**4+.01979*y**5-.7753*y**6+.32999*y**7;b=1.41338*y+2.28305*y**2+1.07233*y**3-5.38434*y**4-.62251*y**5+5.3026*y**6-2.09002*y**7}
+  else{a=1.752-.316*x-.104/((x-4.67)**2+.341);b=-3.09+1.825*x+1.206/((x-4.62)**2+.263)}
+  return a+b/R};
+const BANDS=[['g',.48,'#6fb7ff'],['r',.62,'#7ee08a'],['z',.91,'#ffb36b'],['W1',3.37,'#ff8a6b'],['W2',4.62,'#e0607a']];
+const base=[255,244,230];
+function star(cv,col,alpha){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;cv.width=w*d;cv.height=w*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  x.fillStyle='#02050b';x.fillRect(0,0,w,w);
+  const g=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w*.48),core=col.map(v=>Math.round((v+255)/2));
+  g.addColorStop(0,`rgba(${core},${alpha})`);g.addColorStop(.1,`rgba(${col},${alpha})`);g.addColorStop(.32,`rgba(${col},${.38*alpha})`);g.addColorStop(1,`rgba(${col},0)`);
+  x.fillStyle=g;x.fillRect(0,0,w,w);
+  x.strokeStyle=`rgba(${col},${.45*alpha})`;x.lineWidth=1;for(const[a,b,c,e]of[[w/2,w*.06,w/2,w*.94],[w*.06,w/2,w*.94,w/2]]){x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke()}}
+function draw(){
+  const E=+$('ebv').value,R=+$('rv').value,AV=R*E;
+  $('o-ebv').textContent=E.toFixed(2);$('o-rv').textContent=R.toFixed(2);
+  const tr=[.65,.55,.45].map(l=>10**(-.4*AV*ccm(l,R))),m=Math.max(...tr),col=base.map((v,i)=>Math.round(v*tr[i]/m));
+  star($('s0'),base,1);star($('s1'),col,.18+.82*Math.sqrt(tr[1]));
+  $('r-av').textContent=AV.toFixed(2);$('r-tv').textContent=Math.round(tr[1]*100)+'%';
+  const A=l=>ccm(l,R);$('r-ratio').textContent=((A(.48)-A(.62))/(A(.48)-A(3.37))).toFixed(3);
+  // curve
+  const X=l=>60+(Math.log10(l)-Math.log10(.25))/(Math.log10(5)-Math.log10(.25))*560,Y=v=>260-v/4*240;
+  let h='';for(let v=0;v<=4;v++)h+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="#22324f"/><text x="50" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  [.3,.5,1,2,4].forEach(l=>h+=`<text x="${X(l)}" y="280" text-anchor="middle">${l}</text>`);
+  h+=`<text x="340" y="298" text-anchor="middle">wavelength (μm)</text><text x="14" y="140" transform="rotate(-90 14 140)" text-anchor="middle">A(λ) / A(V)</text>`;
+  BANDS.forEach(([n,l,c])=>h+=`<line x1="${X(l)}" x2="${X(l)}" y1="20" y2="260" stroke="${c}" stroke-opacity=".35"/><text x="${X(l)}" y="16" text-anchor="middle" style="fill:${c}">${n}</text>`);
+  const pth=r=>{let d='';for(let i=0;i<=200;i++){const l=10**(Math.log10(.25)+i/200*(Math.log10(5)-Math.log10(.25)));d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(Math.min(4.2,ccm(l,r))).toFixed(1)}return d};
+  h+=`<path d="${pth(3.1)}" fill="none" stroke="#a3b4cf" stroke-width="1.6" stroke-dasharray="5 5"/><path d="${pth(R)}" fill="none" stroke="#ff7a3d" stroke-width="3"/>`;
+  $('curve').innerHTML=h;
+  // bars
+  let b='';const bw=96;BANDS.forEach(([n,l,c],i)=>{const t=10**(-.4*AV*ccm(l,R)),x=40+i*120,hh=t*130;
+    b+=`<rect x="${x}" y="${150-130}" width="${bw}" height="130" rx="8" fill="#16243d"/><rect x="${x}" y="${150-hh}" width="${bw}" height="${hh}" rx="8" fill="${c}"/><text x="${x+bw/2}" y="${150-hh-8}" text-anchor="middle" style="fill:#e9eef5">${Math.round(t*100)}%</text><text x="${x+bw/2}" y="172" text-anchor="middle">${n}</text>`});
+  $('bars').innerHTML=b;
+}
+$('ebv').addEventListener('input',draw);$('rv').addEventListener('input',draw);
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{$('rv').value=b.dataset.r;draw()}));
+const ro=new ResizeObserver(draw);ro.observe($('s1'));
+}
+</script>
+<script>{const _p=()=>parent.postMessage({vizH:document.querySelector("main").offsetHeight+34},"*");new ResizeObserver(_p).observe(document.body);addEventListener("load",_p)}</script>
+</body></html>

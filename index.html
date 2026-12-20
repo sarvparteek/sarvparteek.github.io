@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarv Parteek Singh — Astrophysics</title>
+<meta name="claude:search" content="Cinematic personal research website of an astrophysics researcher and engineer: animated starfield over a JWST nebula, an interactive star you redden by dragging dust in front of it, research chapters on interstellar dust and the solar cycle, publications, talks, outreach videos and an about section. Black space background with ember orange, gold and ice-blue accents. Also called a portfolio site or academic homepage.">
+<meta name="description" content="Sarv Parteek Singh works across astrophysics and engineering: interstellar dust and the extinction curve with DESI, the solar cycle and sky surveys, and instrumentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04070d;--ink:#f3f1ec;--mute:#9aa6b2;--line:rgba(255,255,255,.1);--ember:#ff7a3d;--gold:#ffc46b;--ice:#8fd3ff;--glass:rgba(255,255,255,.04)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(48px,8vw,104px)}
+h2 em,h1 em{font-style:italic;color:var(--ember)}
+a{color:var(--ice);text-underline-offset:3px}a:hover{color:var(--ember)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+p{margin:0 0 1em}
+.k{font-size:14px;font-weight:600;color:var(--ember)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,122,61,.10),transparent 60%);transform:translate(-50%,-50%);left:-999px;top:-999px;mix-blend-mode:screen}
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+nav.solid{background:rgba(4,7,13,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+nav .me{font-family:"Instrument Serif",serif;font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:24px;overflow-x:auto;margin-left:auto}
+nav .links a{color:#d9dde2;text-decoration:none;font-size:15px;white-space:nowrap;padding:12px 0;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--ember);transition:right .3s}
+nav .links a:hover::after{right:0}
+@media(max-width:720px){nav .me{display:none}nav .links{gap:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;font-size:14px}nav{background:rgba(4,7,13,.8);backdrop-filter:blur(12px)}}
+</style>
+<div id="glow"></div>
+<nav id="nav"><div class="wrap">
+  <div class="links"><a href="#physics">Physics</a><a href="#engineering">Engineering</a><a href="#screen">Interference</a><a href="#publications">Publications</a><a href="#outreach">Outreach</a><a href="#about">About</a><a href="assets/Sarv_Parteek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100vh;padding-top:120px;box-sizing:border-box;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-6% -2% 0;background:url(assets/cosmic-cliffs.jpg) center 35%/cover;will-change:transform}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,13,.2),rgba(4,7,13,.05) 30%,rgba(4,7,13,.75) 72%,var(--bg))}
+.hero .wrap{position:relative;width:100%;padding-bottom:56px}
+.hero .pre{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.hero .pre img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--ember)}
+.hero .pre span{font-size:15px;color:#e8ebee}
+.hero h1{font-size:clamp(52px,min(11vw,15vh),170px);line-height:.88;text-shadow:0 4px 60px rgba(0,0,0,.6)}
+.hero h1 span{display:block}
+.rot{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,3.2vw,42px);margin:18px 0 18px;color:#e8ebee}
+
+.hero .lede{max-width:46em;font-size:clamp(16px,1.6vw,19px);color:#dfe4e8;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:11px 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;transition:all .25s}
+.chips a:hover{border-color:var(--ember);color:#fff;background:rgba(255,122,61,.18)}
+.chips a.main{background:var(--ember);border-color:var(--ember);color:#160700;font-weight:600}
+.chips a.main:hover{background:var(--gold);border-color:var(--gold)}
+.credit{position:absolute;right:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.45)}
+</style>
+<header class="hero" id="top">
+  <div class="bg" id="heroBg"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="pre"><img src="assets/headshot.jpg" alt="Portrait of Sarv Parteek Singh"><span>Astrophysics researcher and engineer<br>DESI Collaboration · Space Telescope Science Institute</span></div>
+    <h1><span>Sarv Parteek</span><span><em>Singh</em></span></h1>
+    <div class="rot">Curious about the Universe at every scale, and the instruments that let us see it.</div>
+    <p class="lede">I want to understand the physics of the Universe by bringing together instrumentation, observation and modeling. My research so far follows dust and light along the line of sight: interstellar dust measured with stars and galaxies, in diffuse and dense regions, and how the solar cycle brightens the night sky for ground-based surveys. It builds on more than a decade of engineering in robotics, controls and machine learning.</p>
+    <div class="chips">
+      <a class="main" href="#slits">Explore my work</a>
+      <a href="assets/Sarv_Parteek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="https://scholar.google.com/citations?user=ja3dEj4AAAAJ">Google Scholar</a>
+      <a href="https://github.com/sarvparteek">GitHub</a>
+      <a href="https://www.linkedin.com/in/sarvparteek/">LinkedIn</a>
+      <a href="https://www.youtube.com/channel/UCEGOkfhkY_e3jdiTwlmJONA">YouTube · Astronomy</a>
+      <a href="https://www.youtube.com/c/SarvParteekSingh">YouTube · Engineering</a>
+    </div>
+  </div>
+  <span class="credit">Cosmic Cliffs, JWST · NASA, ESA, CSA, STScI</span>
+</header>
+
+<style>
+.tick{border-block:1px solid var(--line);overflow:hidden;padding:16px 0}
+.tick .t{display:flex;gap:28px;width:max-content;animation:tk 70s linear infinite;font-size:15px;font-weight:500;color:#9aa6b2;white-space:nowrap;align-items:center}
+.tick .t i{width:4px;height:4px;border-radius:50%;background:var(--ember);display:inline-block}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div class="t" id="tick"></div></div>
+
+<style>
+.stats{padding:90px 0 40px}
+.stats .wrap{display:grid;grid-template-columns:1.9fr 1.9fr .8fr .8fr .8fr;gap:24px}
+.stats span{white-space:nowrap}
+.stats .wrap>div{text-align:center}
+.stats strong{display:block;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(40px,4.6vw,64px);line-height:1.05;background:linear-gradient(120deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.stats span{white-space:normal}.stats span br{display:none}.stats .wrap>div:first-child,.stats .wrap>div:nth-child(2){grid-column:1/-1}}
+</style>
+<section class="stats"><div class="wrap">
+  <div class="rv"><strong data-n="12" data-s=" yr">0</strong><span>of industry engineering: <br>controls, firmware and AI for robots, <br>self-driving cars and power electronics</span></div>
+  <div class="rv"><strong data-n="9" data-s=" yr">0</strong><span>of physics study and research: self-study, <br>instrumentation at MIT, master's at JHU, <br>astrophysics research at STScI</span></div>
+  <div class="rv"><strong data-n="6" data-s="">0</strong><span>research talks <br>in astronomy <br>+1 invited, early 2027</span></div>
+  <div class="rv"><strong data-n="4" data-s="">0</strong><span>countries <br>worked in</span></div>
+  <div class="rv"><strong data-n="55" data-s="">0</strong><span>people <br>mentored</span></div>
+</div></section>
+
+<style>
+#slits{padding:90px 0 70px}
+#slits .q{font-family:"Instrument Serif",serif;font-size:clamp(26px,3.2vw,40px);line-height:1.2;max-width:30em;color:#e8ebee}
+#slits .q em{color:var(--ember)}#slits .q em.ice{color:var(--ice)}
+.ds a.s2{border-color:var(--ice)}.ds a.s2:hover{background:var(--ice);color:#04121f}
+.ds a.s3{border-color:rgba(255,255,255,.45)}.ds a.s3:hover{background:#f3f1ec;color:#04070d}
+.ds{position:relative;margin-top:36px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#02050a}
+.ds canvas{display:block;width:100%;aspect-ratio:2.4/1}
+.ds a{position:absolute;transform:translate(-50%,-50%);background:rgba(4,7,13,.8);border:1px solid var(--ember);color:var(--ink);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;font-size:15px;backdrop-filter:blur(6px);white-space:nowrap}
+.ds a:hover{background:var(--ember);color:#160700}
+.ds .lbl{position:absolute;color:var(--mute);font-size:13px}
+@media(max-width:640px){.ds a{font-size:13px;padding:7px 12px}.ds .lbl{display:none}}
+.swipe{display:none;font-size:13px;color:var(--mute);margin:18px 0 -18px}
+@media(max-width:760px){.swipe{display:block}}
+</style>
+<section id="slits"><div class="wrap">
+  <p class="q rv">My career would have been easier to describe had I behaved like a classical particle. Instead, for nine of my twelve years in industry, I have traveled as a wave through two slits: <em>physics</em> and <em class="ice">engineering</em>.</p>
+  <div class="ds rv">
+    <canvas id="wave" aria-label="Animated wave passing through two slits and forming an interference pattern"></canvas>
+    <a href="#physics" style="left:42%;top:30%">Slit 1 · Physics</a>
+    <a class="s2" href="#engineering" style="left:42%;top:70%">Slit 2 · Engineering</a>
+    <a class="s3" href="#screen" style="left:88%;top:50%">Interference →</a>
+    <span class="lbl" style="left:16px;bottom:12px">Two-slit interference, computed live</span>
+  </div>
+</div></section>
+
+<style>
+#physics{padding:70px 0 40px}
+.head>p{color:var(--mute);max-width:46em;margin-top:16px}
+.ch{position:relative;padding:80px 0}
+.ch::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--x,85%) 20%,var(--tint),transparent 60%);pointer-events:none}
+.ch.e{--tint:rgba(255,122,61,.14)}.ch.g{--tint:rgba(255,196,107,.12);--x:10%}.ch.i{--tint:rgba(143,211,255,.11)}.ch.v{--tint:rgba(190,150,255,.11);--x:10%}
+.ch .wrap{position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:34px}
+.ch h3{font-size:clamp(38px,5vw,64px);margin:12px 0 14px}
+.ch .meta{color:var(--mute);font-size:15px}
+.ch p{color:#d6dce1}
+.facts{display:flex;flex-wrap:wrap;gap:30px;margin:18px 0 6px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font-weight:600;font-size:30px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;color:var(--ember);margin-top:8px}
+.more:hover{gap:14px;color:var(--gold)}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:15px;color:#cfd6dc}
+summary{cursor:pointer;color:var(--ice);font-weight:500;padding:8px 0}
+details ul{padding-left:20px;margin:6px 0 0}details li{margin-bottom:6px}
+.viz{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#060b14;box-shadow:0 40px 120px rgba(0,0,0,.5),0 0 100px var(--tint)}
+.vt{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.vt button{font:500 14px "Inter Tight",sans-serif;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}
+.vt button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#160700}
+.vt button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.vt span{margin-left:auto;color:var(--mute);font-size:13px}
+.viz iframe{display:block;width:100%;height:640px;border:0;background:#060b14}
+.viz .figp{display:none;background:#fff;padding:18px}
+.viz .figp img{display:block;width:100%;max-width:980px;margin:0 auto}
+.viz .figp .two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:center}
+.viz.fig iframe{display:none}.viz.fig .figp{display:block}
+.cap{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.top{grid-template-columns:1fr;gap:12px}.viz iframe{height:1100px}.viz .figp .two{grid-template-columns:1fr}}
+</style>
+<section id="physics">
+  <div class="wrap head rv">
+    <div class="k">Slit 1</div><h2><em>Physics</em></h2>
+    <style>
+.umap{margin-top:34px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,rgba(255,122,61,.07),transparent 60%),#03060c}
+.umap svg{display:block;width:100%;height:auto}
+.umap text{font-family:"Inter Tight",sans-serif}
+.umap .zone{fill:#7f8b97;font-size:13px}
+.umap .ax{fill:#6c7884;font-size:12px}
+.hs{cursor:pointer}
+.hs .ring{fill:transparent;pointer-events:all;stroke:var(--ember);stroke-width:2;opacity:.9;transition:stroke-width .2s}
+.hs:hover .ring,.hs:focus .ring{stroke-width:4;stroke:var(--gold)}
+.hs .pulse{fill:none;stroke:var(--ember);opacity:.6;transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-out infinite}
+@keyframes pu{from{transform:scale(1);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.hs .tt{fill:#f3f1ec;font-size:17px;font-weight:600}
+.hs .ts{fill:#b4bec8;font-size:13px}
+.hs:focus{outline:none}.hs:focus-visible .ring{stroke:var(--ice);stroke-width:4}
+.ulist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.ulist a{display:block;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s,border-color .25s}
+.ulist a:hover{transform:translateY(-4px);border-color:rgba(255,122,61,.55)}
+.ulist img{display:block;width:100%;aspect-ratio:300/186;object-fit:cover}
+.ulist div{padding:12px 14px 14px}
+.ulist b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.ulist span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.ulist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ulist{gap:10px}.ulist div{padding:10px}.ulist b{font-size:14px}}
+</style>
+<p>Every observation from the ground looks out through layers: our own glowing atmosphere, dust in the Milky Way, and only then the distant Universe. My astrophysics projects so far follow one line of sight outward. Click a stop to jump to it.</p>
+<div class="umap rv">
+<svg viewBox="0 0 1200 600" role="img" aria-label="Map of a line of sight from Earth out to distant galaxies, with my projects marked along it">
+  <defs>
+    <radialGradient id="gE"><stop offset="0" stop-color="#5fa4ff"/><stop offset="1" stop-color="#1d4f8f"/></radialGradient>
+    <radialGradient id="gAir"><stop offset=".72" stop-color="rgba(98,214,122,0)"/><stop offset=".82" stop-color="rgba(98,214,122,.55)"/><stop offset=".9" stop-color="rgba(232,88,78,.35)"/><stop offset="1" stop-color="rgba(232,88,78,0)"/></radialGradient>
+    <radialGradient id="gCloud"><stop offset="0" stop-color="#0b0503"/><stop offset=".45" stop-color="rgba(60,25,12,.95)"/><stop offset=".8" stop-color="rgba(170,80,35,.35)"/><stop offset="1" stop-color="rgba(170,80,35,0)"/></radialGradient>
+    <radialGradient id="gWisp"><stop offset="0" stop-color="rgba(255,140,70,.22)"/><stop offset="1" stop-color="rgba(255,140,70,0)"/></radialGradient>
+    <linearGradient id="gDisk" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,220,170,0)"/><stop offset=".15" stop-color="rgba(255,220,170,.22)"/><stop offset=".85" stop-color="rgba(255,220,170,.22)"/><stop offset="1" stop-color="rgba(255,220,170,0)"/></linearGradient>
+    <clipPath id="cT"><rect width="150" height="93" rx="10"/></clipPath>
+  </defs>
+  <g id="ustars"></g>
+  <g class="zone"><text x="120" y="40" text-anchor="middle">Our atmosphere</text><text x="300" y="40" text-anchor="middle">Solar system</text><text x="520" y="40" text-anchor="middle">Nearby clouds</text><text x="760" y="40" text-anchor="middle">The Milky Way</text><text x="1040" y="40" text-anchor="middle">Distant galaxies</text></g>
+  <g stroke="#1a2533" stroke-dasharray="3 6"><line x1="210" x2="210" y1="56" y2="540"/><line x1="400" x2="400" y1="56" y2="540"/><line x1="630" x2="630" y1="56" y2="540"/><line x1="890" x2="890" y1="56" y2="540"/></g>
+  <rect x="330" y="420" width="560" height="22" fill="url(#gDisk)"/>
+  <text x="845" y="465" class="ax" text-anchor="end">Galactic plane</text>
+  <ellipse cx="300" cy="430" rx="80" ry="10" fill="rgba(236,134,180,.16)"/><text x="300" y="456" class="ax" text-anchor="middle">zodiacal dust</text>
+  <ellipse cx="700" cy="260" rx="150" ry="70" fill="url(#gWisp)"/><ellipse cx="790" cy="330" rx="130" ry="55" fill="url(#gWisp)"/><ellipse cx="640" cy="200" rx="90" ry="40" fill="url(#gWisp)"/>
+  <ellipse cx="520" cy="430" rx="70" ry="48" fill="url(#gCloud)"/><ellipse cx="556" cy="420" rx="40" ry="30" fill="url(#gCloud)"/>
+  <g id="ugal"></g>
+  <line x1="120" y1="430" x2="505" y2="430" stroke="#8fd3ff" stroke-width="1.6" stroke-dasharray="6 6" opacity=".75"/>
+  <line x1="120" y1="430" x2="1150" y2="110" stroke="#8fd3ff" stroke-width="1.6" stroke-dasharray="6 6" opacity=".75"/>
+  <circle cx="120" cy="430" r="64" fill="url(#gAir)"/><circle cx="120" cy="430" r="44" fill="url(#gE)"/>
+  <text x="120" y="530" class="ax" text-anchor="middle">Earth, with a telescope</text>
+  <g class="ax" text-anchor="middle"><text x="120" y="588">100 km up</text><text x="300" y="588">1 AU</text><text x="520" y="588">~150–500 pc</text><text x="760" y="588">~1–10 kpc</text><text x="1040" y="588">billions of light-years</text></g>
+
+  <a class="hs" href="#p-sky" tabindex="0" aria-label="The night sky: how the solar cycle slows ground-based sky surveys">
+    <circle class="pulse" cx="168" cy="388" r="11"/><circle class="ring" cx="168" cy="388" r="11"/>
+    <g transform="translate(150,150)"><rect width="150" height="93" rx="10" fill="#fff"/><image href="assets/th-sky.jpg" width="150" height="93" clip-path="url(#cT)" preserveAspectRatio="xMidYMid slice"/></g>
+    <line x1="168" y1="377" x2="200" y2="245" stroke="#ff7a3d" stroke-width="1.2"/>
+    <text class="tt" x="150" y="114">The night sky</text><text class="ts" x="150" y="134">First author · solar cycle · DECam</text>
+  </a>
+  <a class="hs" href="#p-clouds" tabindex="0" aria-label="Dense dust in nearby molecular clouds">
+    <circle class="pulse" cx="520" cy="430" r="12"/><circle class="ring" cx="520" cy="430" r="12"/>
+    <g transform="translate(430,462)"><rect width="150" height="93" rx="10" fill="#000"/><image href="assets/th-clouds.jpg" width="150" height="93" clip-path="url(#cT)" preserveAspectRatio="xMidYMid slice"/></g>
+    <text class="tt" x="590" y="500">Dense dust</text><text class="ts" x="590" y="520">Second author · nearby molecular clouds</text>
+  </a>
+  <a class="hs" href="#p-stars" tabindex="0" aria-label="Diffuse dust at high Galactic latitude, measured with stars">
+    <circle class="pulse" cx="700" cy="262" r="12"/><circle class="ring" cx="700" cy="262" r="12"/>
+    <g transform="translate(470,120)"><rect width="150" height="93" rx="10" fill="#fff"/><image href="assets/th-stars.jpg" width="150" height="93" clip-path="url(#cT)" preserveAspectRatio="xMidYMid slice"/></g>
+    <line x1="690" y1="254" x2="620" y2="200" stroke="#ff7a3d" stroke-width="1.2"/>
+    <text class="tt" x="470" y="84">Diffuse dust, seen by stars</text><text class="ts" x="470" y="104">First author · 3.3 M DESI stars</text>
+  </a>
+  <a class="hs" href="#p-galaxies" tabindex="0" aria-label="The same dust, measured with distant galaxies">
+    <circle class="pulse" cx="1030" cy="160" r="12"/><circle class="ring" cx="1030" cy="160" r="12"/>
+    <g transform="translate(1030,236)"><rect width="150" height="93" rx="10" fill="#fff"/><image href="assets/th-galaxies.jpg" width="150" height="93" clip-path="url(#cT)" preserveAspectRatio="xMidYMid slice"/></g>
+    <line x1="1035" y1="172" x2="1090" y2="236" stroke="#ff7a3d" stroke-width="1.2"/>
+    <text class="tt" x="1180" y="356" text-anchor="end">The same dust, seen by galaxies</text><text class="ts" x="1180" y="376" text-anchor="end">Co-author · 4.8 M DESI galaxies</text>
+  </a>
+</svg>
+</div>
+<div class="ulist">
+  <a href="#p-stars"><img src="assets/th-stars.jpg" alt="" loading="lazy"><div><b>Diffuse dust, seen by stars</b><span>First author · DESI</span></div></a>
+  <a href="#p-galaxies"><img src="assets/th-galaxies.jpg" alt="" loading="lazy"><div><b>The same dust, seen by galaxies</b><span>Co-author · DESI</span></div></a>
+  <a href="#p-clouds"><img src="assets/th-clouds.jpg" alt="" loading="lazy"><div><b>Dense dust in molecular clouds</b><span>Second author · APOGEE</span></div></a>
+  <a href="#p-sky"><img src="assets/th-sky.jpg" alt="" loading="lazy"><div><b>The night sky and the Sun</b><span>First author · in preparation</span></div></a>
+</div>
+
+  </div>
+
+  <article class="ch e" id="p-stars"><div class="wrap">
+    <div class="top rv">
+      <div>
+        <div class="k">First author · under review, The Astronomical Journal</div>
+        <h3>The extinction curve is not one curve</h3>
+        <div class="meta">2024 – present · DESI Collaboration · with Dr. Eddie Schlafly (STScI)</div>
+      </div>
+      <div>
+        <p>Cosmology surveys usually correct for foreground dust assuming one extinction-curve shape, R(V) = 3.1. Using 3.3 million DESI stars and machine learning, we found that R(V) varies substantially even far from the Galactic plane, with a bimodal distribution.</p>
+        <div class="facts"><div><strong>3.3 M</strong>stars</div><div><strong>σ = 0.23</strong>scatter in R(V)</div><div><strong>2.9 and 3.4</strong>the two modes</div></div>
+        <a class="more" href="https://arxiv.org/abs/2611.14639">Read the paper on arXiv →</a>
+        <details><summary>How it works</summary><ul>
+          <li>XGBoost models predict stars' intrinsic colors from DESI spectroscopic parameters (accurate to ~0.02 mag), giving reddening in g, r, z, W1 and W2.</li>
+          <li>A forward model maps reddening ratios to R(V).</li>
+          <li>No strong link to ISM tracers such as dust temperature, β and Hα, but the error in SFD-predicted extinction correlates well with R(V).</li>
+        </ul></details>
+      </div>
+    </div>
+    <div class="viz rv"><div class="vt"><button aria-pressed="true" data-m="int">Interactive</button><button aria-pressed="false" data-m="fig">Paper figures</button><span>Dust, starlight and R(V)</span></div>
+      <iframe data-src="explore/dust.html" title="Interactive: dust and the extinction curve" loading="lazy"></iframe>
+      <div class="figp"><div class="two"><img src="assets/rv-map.png" alt="All-sky map of R(V) at high Galactic latitude" loading="lazy"><img src="assets/rv-vs-ebv.png" alt="R(V) against E(B−V) showing two branches" loading="lazy"></div></div>
+    </div>
+  </div></article>
+
+  <article class="ch i" id="p-galaxies"><div class="wrap">
+    <div class="top rv">
+      <div>
+        <div class="k">Co-author · under DESI collaboration review</div>
+        <h3>Mapping dust with <em>galaxies</em></h3>
+        <div class="meta">2026 – present · University of Utah (Prof. Zheng Zheng, Prof. Kyle Dawson)</div>
+      </div>
+      <div>
+        <p>A second, independent way to map the same dust: about 4.8 million luminous red galaxies used as "standard crayons." I built star-based HEALPix maps of R(V), E(g−r) and E(g−W1) to compare with the galaxy-based results.</p>
+      </div>
+    </div>
+    <div class="viz rv"><div class="vt"><button aria-pressed="true" data-m="int">Interactive</button><button aria-pressed="false" data-m="fig">My star-based map</button><span>Galaxies as standard crayons</span></div>
+      <iframe data-src="explore/crayons.html" title="Interactive: galaxies as standard crayons" loading="lazy"></iframe>
+      <div class="figp"><img src="assets/reddening-map.png" alt="All-sky map of E(g−r) reddening over the DESI footprint" loading="lazy"></div>
+    </div>
+  </div></article>
+
+  <article class="ch v" id="p-clouds"><div class="wrap">
+    <div class="top rv">
+      <div>
+        <div class="k">Second author · The Astronomical Journal 172, 313 (2026)</div>
+        <h3>Dust inside molecular <em>clouds</em></h3>
+        <div class="meta">2026 · APOGEE, PS1, 2MASS, WISE · with M. Hobson-Ritz and Dr. Eddie Schlafly</div>
+      </div>
+      <div>
+        <p>R(V) for about 53,000 stars across nine nearby molecular clouds. I trained random-forest models to predict R(V) from ISM tracers and ranked them with SHAP. Dust temperature dominated, but models trained on eight clouds predicted the ninth poorly, pointing to cloud-dependent relations.</p>
+        <a class="more" href="https://doi.org/10.3847/1538-3881/aeb6b5">Read the paper →</a>
+      </div>
+    </div>
+    <div class="viz rv"><div class="vt"><button aria-pressed="true" data-m="int">Interactive</button><span>Looking through a molecular cloud</span></div>
+      <iframe data-src="explore/clouds.html" title="Interactive: looking through a molecular cloud" loading="lazy"></iframe>
+    </div>
+  </div></article>
+
+  <article class="ch g" id="p-sky"><div class="wrap">
+    <div class="top rv">
+      <div>
+        <div class="k">In preparation · Research Notes of the AAS</div>
+        <h3>The Sun makes the night sky <em>brighter</em></h3>
+        <div class="meta">2026 – present · with Dr. Eddie Schlafly and Dr. Erin Carpenter</div>
+      </div>
+      <div>
+        <p>The upper atmosphere glows at night, and the glow follows the Sun's 11-year cycle. A brighter sky needs longer exposures. I am measuring that effect in ~11 years of Dark Energy Camera data, and what it costs DESI in survey time.</p>
+        <details><summary>How it works</summary><ul>
+          <li>DECam Legacy Surveys DR11, 2013–2024, from the Solar Cycle 24 maximum to the rise of Cycle 25.</li>
+          <li>A sky-brightness model with airmass, zodiacal light, seasonal and F10.7 solar-flux terms, fit per filter, with block-bootstrap uncertainties.</li>
+          <li>The solar term is converted into extra exposure time across the survey.</li>
+        </ul></details>
+      </div>
+    </div>
+    <div class="viz rv"><div class="vt"><button aria-pressed="true" data-m="int">Interactive 3D</button><button aria-pressed="false" data-m="fig">Data</button><span>Where the light in the night sky comes from</span></div>
+      <iframe data-src="explore/sky.html" title="Interactive 3D: sources of night-sky light" loading="lazy"></iframe>
+      <div class="figp"><img src="assets/solar-sky-model.png" alt="Eleven years of r-band DECam sky brightness with the model" loading="lazy"></div>
+    </div>
+  </div></article>
+
+  <style>
+.earlier{margin-top:70px}
+.earlier .box{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.earlier .k{margin:0}
+.earlier h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin-bottom:8px}
+.earlier p{color:#c9d0d6;max-width:46em}
+@media(max-width:700px){.earlier .box{grid-template-columns:1fr;gap:8px}}
+</style>
+  <div class="wrap earlier rv"><div class="box">
+    <div class="k">Before astronomy</div>
+    <div>
+      <h4>Detector instrumentation at <em>MIT</em></h4>
+      <div style="color:var(--mute);font-size:14px;margin:-2px 0 10px">May 2017 – Oct 2017 · Hadronic Physics Group, MIT</div>
+      <p>My first hands-on work in experimental physics was on the DarkLight experiment at MIT, where I assembled silicon photomultiplier (SiPM) boards for the detector. It was my first look at how a physics instrument is built and tested.</p>
+    </div>
+  </div></div>
+
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-gripper" viewBox="0 0 120 80"><rect x="45" y="4" width="30" height="16" rx="4" fill="#1d3550" stroke="#8fd3ff"/><path d="M50 20 C40 40 38 55 48 70" stroke="#ff7a3d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 20 C80 40 82 55 72 70" stroke="#ff7a3d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="60" cy="62" r="9" fill="#ffc46b"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 120 80"><rect x="22" y="30" width="76" height="30" rx="8" fill="#1d3550" stroke="#8fd3ff"/><rect x="34" y="14" width="52" height="16" rx="3" fill="#ff7a3d" opacity=".85"/><circle cx="38" cy="64" r="7" fill="#8fd3ff"/><circle cx="82" cy="64" r="7" fill="#8fd3ff"/></symbol>
+  <symbol id="i-arm" viewBox="0 0 120 80"><rect x="18" y="64" width="30" height="10" fill="#1d3550" stroke="#8fd3ff"/><path d="M33 64 L40 30 L80 22" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="40" cy="30" r="5" fill="#ff7a3d"/><rect x="78" y="22" width="14" height="18" fill="#ffc46b"/><rect x="60" y="62" width="56" height="8" fill="#2a3a52"/><rect x="88" y="50" width="16" height="12" fill="#ffc46b" opacity=".7"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 120 80"><rect x="10" y="20" width="66" height="38" rx="3" fill="#1d3550" stroke="#8fd3ff"/><path d="M76 32 H96 L108 46 V58 H76 Z" fill="#ff7a3d"/><circle cx="30" cy="62" r="8" fill="#8fd3ff"/><circle cx="92" cy="62" r="8" fill="#8fd3ff"/><circle cx="102" cy="24" r="4" fill="#ffc46b"/></symbol>
+  <symbol id="i-store" viewBox="0 0 120 80"><g stroke="#8fd3ff" stroke-opacity=".7"><line x1="20" y1="8" x2="20" y2="74"/><line x1="60" y1="8" x2="60" y2="74"/><line x1="100" y1="8" x2="100" y2="74"/><line x1="20" y1="28" x2="100" y2="28"/><line x1="20" y1="50" x2="100" y2="50"/><line x1="20" y1="72" x2="100" y2="72"/></g><rect x="66" y="16" width="22" height="12" rx="3" fill="#ff7a3d"/><rect x="26" y="38" width="22" height="12" rx="3" fill="#ffc46b"/><path d="M58 40 v-8" stroke="#ff7a3d" stroke-width="2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 120 80"><path d="M14 52 L24 34 H86 L104 52 Z" fill="#1d3550" stroke="#8fd3ff"/><rect x="10" y="50" width="98" height="12" rx="4" fill="#ff7a3d"/><circle cx="32" cy="64" r="7" fill="#8fd3ff"/><circle cx="86" cy="64" r="7" fill="#8fd3ff"/><path d="M6 76 H114" stroke="#ffc46b" stroke-dasharray="6 6"/></symbol>
+  <symbol id="i-solar" viewBox="0 0 120 80"><circle cx="24" cy="18" r="10" fill="#ffc46b"/><path d="M40 60 L56 30 H104 L88 60 Z" fill="#1d3550" stroke="#8fd3ff"/><path d="M48 45 H96 M64 30 L56 60 M80 30 L72 60" stroke="#8fd3ff" stroke-opacity=".6"/><rect x="8" y="50" width="22" height="22" rx="3" fill="#ff7a3d"/><path d="M14 60 l6 -6 v5 h5 l-6 6 v-5z" fill="#1a0d02"/></symbol>
+  <symbol id="i-exo" viewBox="0 0 120 80"><circle cx="50" cy="10" r="7" fill="#8fd3ff"/><path d="M50 17 V40 L66 44 L64 72" stroke="#8fd3ff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 42 L72 46 L70 72" stroke="#ff7a3d" stroke-width="4" fill="none"/><circle cx="72" cy="46" r="4" fill="#ffc46b"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 120 80"><rect x="30" y="56" width="50" height="12" rx="2" fill="#8fd3ff"/><line x1="55" y1="56" x2="70" y2="14" stroke="#ff7a3d" stroke-width="4"/><circle cx="70" cy="14" r="7" fill="#ffc46b"/><path d="M10 72 H110" stroke="#2a3a52" stroke-width="3"/><circle cx="96" cy="30" r="9" fill="none" stroke="#8fd3ff"/><circle cx="96" cy="30" r="3" fill="#8fd3ff"/></symbol>
+  <symbol id="i-hopper" viewBox="0 0 120 80"><rect x="44" y="8" width="32" height="22" rx="4" fill="#1d3550" stroke="#8fd3ff"/><path d="M60 30 l-8 8 l16 8 l-16 8 l16 8 l-8 8" stroke="#ff7a3d" stroke-width="4" fill="none"/><circle cx="60" cy="76" r="4" fill="#ffc46b"/><path d="M90 20 q10 -14 20 0" stroke="#ffc46b" stroke-dasharray="3 4" fill="none"/></symbol>
+</defs></svg>
+<style>
+#engineering{padding:100px 0 70px;background:radial-gradient(ellipse at 15% 10%,rgba(143,211,255,.08),transparent 55%)}
+#engineering .head>p,.sub2>p{color:var(--mute);max-width:46em;margin-top:16px}
+.sub2{margin-top:90px}
+.sub2 h3{font-size:clamp(34px,4vw,52px)}
+.chain{margin-top:30px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(143,211,255,.07),transparent 60%),#03060c}
+.chain svg{display:block;width:100%;height:auto}
+.chain text{font-family:"Inter Tight",sans-serif}
+.chain .hs2{cursor:pointer}.chain .hs2 .rg{fill:none;stroke:#ff7a3d;stroke-width:2}.chain .hs2:hover .rg,.chain .hs2:focus-visible .rg{stroke:#ffc46b;stroke-width:4}.chain .hs2:focus{outline:none}.chain .hs2 .pl{fill:none;stroke:#ff7a3d;transform-box:fill-box;transform-origin:center;animation:pu 2.4s ease-out infinite}.chain .hs2 .lt{fill:#f3f1ec;font-size:15px;font-weight:600}.chain .hs2 .lc{fill:#ffc46b;font-size:12px;font-weight:600}.chain .zn2{fill:#7f8b97;font-size:13px}.chain .st{cursor:pointer}
+.chain .st .bg{fill:#0b1525;stroke:rgba(255,255,255,.14);transition:stroke .2s,fill .2s}
+.chain .st:hover .bg,.chain .st:focus-visible .bg{stroke:#ff7a3d;fill:#101e33}
+.chain .st:focus{outline:none}
+.chain .nm{fill:#f3f1ec;font-size:15px;font-weight:600}
+.chain .co{fill:#ffc46b;font-size:12px;font-weight:600}
+.chain .zn{fill:#7f8b97;font-size:13px}
+.ecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.ec{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;scroll-margin-top:90px;transition:border-color .3s,transform .3s}
+.ec:hover,.ec:target{border-color:rgba(255,122,61,.55)}.ec:target{transform:translateY(-4px)}
+.ec svg.ic{width:96px;height:64px;margin-bottom:10px}
+.ec .ph{display:none;margin:-22px -22px 14px;aspect-ratio:16/9;overflow:hidden;border-radius:20px 20px 0 0;background:#0b1322}
+.ec .ph{position:relative}.ec .ph.ok{display:block}.ec .ph figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(4,7,13,.7);padding:3px 8px;border-radius:999px}.ec .ph figcaption a{color:#cfd6dc;text-decoration:none}.ec .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ec .ph.ok+svg.ic{display:none}
+.ec .co{color:var(--gold);font-size:13px;font-weight:600}
+.ec h4{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:4px 0 8px}
+.ec .ctx{color:var(--mute);font-size:14px;margin-bottom:10px}
+.ec .did{font-size:15px;color:#dbe0e4}
+.ec .nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 4px}
+.ec .nums span{font-size:13px;color:var(--mute)}.ec .nums b{display:block;font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.ec .srcs{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.ec a.src{font-size:13px;color:var(--ice)}
+@media(max-width:1000px){.ecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ecards{grid-template-columns:1fr}.chain{overflow-x:auto}.chain svg{min-width:900px}}
+.tr{margin-top:30px;border:1px solid var(--line);border-radius:24px;background:#050a12;padding:8px}
+.tr svg{display:block;width:100%;height:auto}
+.tr svg text{font-family:"Inter Tight",sans-serif}
+.tr .col{fill:#0b1525;stroke:rgba(255,255,255,.12)}
+.tr .h{fill:#f3f1ec;font-size:24px;font-family:"Instrument Serif",serif}
+.tr .m{fill:#101d31;stroke:rgba(255,255,255,.14);transition:stroke .2s}
+.tr .mt{fill:#f3f1ec;font-size:15px;font-weight:600}
+.tr .ms{fill:#9aa6b2;font-size:12px}
+.tr .pj{fill:#ffc46b;font-size:12px;font-weight:600}
+.tr .link{stroke:#ff7a3d;stroke-width:2;fill:none;opacity:.5;transition:opacity .2s,stroke-width .2s}
+.tr .row:hover .link{opacity:1;stroke-width:3.5}.tr .row:hover .m{stroke:#ff7a3d}
+.tr .on{fill:#ff7a3d}.tr .off{fill:#2a3a52}
+.leg{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mute);font-size:14px;margin-top:16px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:middle}
+@media(max-width:760px){.trw{overflow-x:auto;scrollbar-width:none}.trin{min-width:760px}.trin .trv{width:240px}}
+/* Slit 2 is blue */
+#engineering .k,#engineering h2 em,#engineering h3 em{color:var(--ice)}
+.chain .hs2 .rg,.chain .hs2 .pl{stroke:var(--ice)}.chain .hs2:hover .rg,.chain .hs2:focus-visible .rg{stroke:#fff}
+.chain .st:hover .bg,.chain .st:focus-visible .bg{stroke:var(--ice)}
+.ec:hover,.ec:target{border-color:rgba(143,211,255,.6)}
+.tr .vlink{fill:none;stroke:var(--ice);stroke-width:1.6;stroke-dasharray:5 5;opacity:.85}
+.trv{width:min(300px,60%);margin:0 auto}
+.trc{text-align:center;padding:14px 28px 26px}
+.trv .fr{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid rgba(143,211,255,.45);background:#02050a}
+.trv .fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trv .fr .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;padding:12px;text-align:center}
+.trc b{display:block;margin-top:4px;font-size:16px;color:var(--ice)}
+.trc p{text-wrap:balance;margin:4px 0 0;font-size:15px;line-height:1.5;color:#b9c3cc}
+.tr .link{stroke:var(--ice)}.tr .row:hover .m{stroke:var(--ice)}.tr .on{fill:var(--ice)}
+</style>
+<section id="engineering"><div class="wrap">
+  <div class="head rv"><div class="k" style="color:var(--ice)">Slit 2</div><h2><em style="color:var(--ice)">Engineering</em></h2>
+  <p>Twelve years making machines do what their equations say: the controllers, estimators and firmware that turn a robot's physics into reliable motion. Below, the same work is shown twice: first from an engineer's perspective, as the machines I built it for, then from an astronomer's perspective, as the parts of a telescope it maps onto.</p></div>
+
+  <div class="sub2 rv"><div class="k">The engineer's perspective</div><h3>From the lab to the <em>open road</em></h3>
+  <p>It started in a university lab. Since then I have worked on many of the machines that carry things from a factory to your door. Click a marker to read what I did there.</p></div>
+  <p class="swipe">Swipe sideways to see the whole diagram →</p>
+  <div class="chain rv"><svg viewBox="0 0 1200 560" role="img" aria-label="A scene from a robotics lab to the open road, with each machine I worked on marked">
+    <defs>
+      <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b16"/><stop offset="1" stop-color="#0d1c30"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#ffd38a"/><stop offset=".5" stop-color="rgba(255,196,107,.35)"/><stop offset="1" stop-color="rgba(255,196,107,0)"/></radialGradient>
+      <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#142640"/><stop offset="1" stop-color="#0d1a2c"/></linearGradient>
+      <pattern id="win" width="22" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="14" height="10" fill="#ffc46b" opacity=".18"/></pattern>
+    </defs>
+    <rect width="1200" height="560" fill="url(#skyg)"/>
+    <g id="cstars"></g>
+    <circle cx="70" cy="70" r="70" fill="url(#sunG)"/><circle cx="70" cy="70" r="20" fill="#ffd38a"/>
+    <!-- Statcon solar + power line -->
+    <g transform="translate(110,120)"><g fill="#16304f" stroke="#8fd3ff" stroke-opacity=".6"><path d="M0 40 L18 10 H70 L52 40 Z"/><path d="M60 40 L78 10 H130 L112 40 Z"/></g><rect x="138" y="14" width="26" height="30" rx="4" fill="#ff7a3d"/><path d="M146 24 l6 -6 v5 h5 l-6 6 v-5z" fill="#1a0d02"/></g>
+    <g stroke="#2c4566" stroke-width="3"><line x1="300" y1="120" x2="300" y2="190"/><line x1="560" y1="120" x2="560" y2="190"/><line x1="820" y1="120" x2="820" y2="190"/><line x1="1080" y1="120" x2="1080" y2="190"/></g>
+    <path d="M274 154 Q 287 168 300 124 Q 430 170 560 124 Q 690 170 820 124 Q 950 170 1080 124" stroke="#ffc46b" stroke-opacity=".55" fill="none" stroke-width="1.5"/>
+    <circle r="3.5" fill="#ffc46b"><animateMotion dur="6s" repeatCount="indefinite" path="M274 154 Q 287 168 300 124 Q 430 170 560 124 Q 690 170 820 124 Q 950 170 1080 124"/></circle>
+    <!-- ground + road -->
+    <rect y="430" width="1200" height="130" fill="#07101c"/>
+    <rect y="448" width="1200" height="44" fill="#111c2b"/>
+    <path d="M0 470 H1200" stroke="#ffc46b" stroke-opacity=".4" stroke-dasharray="18 16"/>
+    <!-- lab -->
+    <g transform="translate(20,300)"><rect width="140" height="130" fill="url(#wallG)" stroke="#2c4566"/><rect x="0" y="-10" width="140" height="12" fill="#1d3550"/><rect x="14" y="20" width="112" height="70" rx="4" fill="#06101c" stroke="#8fd3ff" stroke-opacity=".4"/>
+      <rect x="30" y="70" width="34" height="10" fill="#8fd3ff"/><line x1="47" y1="70" x2="56" y2="32" stroke="#ff7a3d" stroke-width="3"/><circle cx="56" cy="32" r="5" fill="#ffc46b"/>
+      <rect x="84" y="28" width="22" height="14" rx="3" fill="#1d3550" stroke="#8fd3ff"/><path d="M95 42 l-5 5 l10 5 l-10 5 l10 5 l-5 5" stroke="#ff7a3d" stroke-width="2.5" fill="none"/>
+      <rect x="54" y="100" width="32" height="30" fill="#0a1424"/></g>
+    <!-- factory -->
+    <g transform="translate(180,290)"><path d="M0 140 V30 L40 0 V30 L80 0 V30 L120 0 V30 L160 0 V140 Z" fill="url(#wallG)" stroke="#2c4566"/><rect x="132" y="-40" width="14" height="44" fill="#1d3550"/>
+      <rect x="10" y="60" width="140" height="70" fill="#06101c" stroke="#8fd3ff" stroke-opacity=".35"/>
+      <rect x="18" y="112" width="124" height="8" fill="#2a3a52"/><circle cx="40" cy="106" r="6" fill="#ffc46b"/><circle cx="66" cy="106" r="6" fill="#ff9c78"/>
+      <rect x="54" y="66" width="20" height="10" fill="#1d3550" stroke="#8fd3ff"/><path d="M58 76 C52 88 54 96 60 100" stroke="#ff7a3d" stroke-width="4" fill="none"/><path d="M70 76 C76 88 74 96 68 100" stroke="#ff7a3d" stroke-width="4" fill="none"/>
+      <circle cx="118" cy="74" r="5" fill="#8fd3ff"/><path d="M118 79 V96 L128 99 L126 120" stroke="#8fd3ff" stroke-width="3.5" fill="none"/><path d="M121 98 L132 101 L130 120" stroke="#ff7a3d" stroke-width="2.5" fill="none"/></g>
+    <!-- fulfilment -->
+    <g transform="translate(360,280)"><rect width="170" height="150" fill="url(#wallG)" stroke="#2c4566"/><rect x="10" y="40" width="150" height="100" fill="#06101c" stroke="#8fd3ff" stroke-opacity=".35"/>
+      <g fill="#1d3550" stroke="#8fd3ff" stroke-opacity=".6"><rect x="22" y="56" width="24" height="54"/><rect x="62" y="56" width="24" height="54"/><rect x="118" y="56" width="24" height="54"/></g>
+      <rect x="88" y="112" width="30" height="12" rx="3" fill="#ff7a3d"/><rect x="92" y="76" width="22" height="36" fill="#1d3550" stroke="#ffc46b"/><circle cx="94" cy="128" r="3" fill="#8fd3ff"/><circle cx="112" cy="128" r="3" fill="#8fd3ff"/></g>
+    <!-- parcel hub -->
+    <g transform="translate(550,300)"><rect width="150" height="130" fill="url(#wallG)" stroke="#2c4566"/><rect x="10" y="30" width="130" height="90" fill="#06101c" stroke="#8fd3ff" stroke-opacity=".35"/>
+      <rect x="14" y="98" width="122" height="8" fill="#2a3a52"/><rect x="24" y="86" width="14" height="12" fill="#ffc46b"/><rect x="44" y="88" width="12" height="10" fill="#ff9c78"/><rect x="104" y="88" width="14" height="10" fill="#ffc46b" opacity=".7"/>
+      <rect x="70" y="106" width="18" height="14" fill="#1d3550"/><path d="M79 106 L84 70 L108 62" stroke="#8fd3ff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="84" cy="70" r="4" fill="#ff7a3d"/><rect x="104" y="62" width="10" height="12" fill="#ffc46b"/></g>
+    <!-- truck on road -->
+    <g transform="translate(730,412)"><rect width="96" height="46" rx="3" fill="#1d3550" stroke="#8fd3ff"/><path d="M96 14 H122 L138 32 V46 H96 Z" fill="#ff7a3d"/><circle cx="26" cy="50" r="10" fill="#8fd3ff"/><circle cx="118" cy="50" r="10" fill="#8fd3ff"/><circle cx="130" cy="8" r="4" fill="#ffc46b"/><path d="M140 30 l40 -8 M140 34 l40 0 M140 38 l40 8" stroke="#ffc46b" stroke-opacity=".5"/></g>
+    <!-- store -->
+    <g transform="translate(900,290)"><rect width="150" height="140" fill="url(#wallG)" stroke="#2c4566"/><rect y="0" width="150" height="16" fill="#ff7a3d" opacity=".85"/>
+      <rect x="10" y="28" width="130" height="80" fill="#06101c" stroke="#8fd3ff" stroke-opacity=".35"/>
+      <g stroke="#8fd3ff" stroke-opacity=".5"><line x1="30" y1="32" x2="30" y2="104"/><line x1="75" y1="32" x2="75" y2="104"/><line x1="120" y1="32" x2="120" y2="104"/><line x1="14" y1="56" x2="136" y2="56"/><line x1="14" y1="80" x2="136" y2="80"/></g>
+      <rect x="80" y="46" width="20" height="10" rx="2" fill="#ffc46b"/><rect x="36" y="70" width="20" height="10" rx="2" fill="#ff7a3d"/><rect x="56" y="112" width="38" height="28" fill="#0a1424"/></g>
+    <!-- parking -->
+    <g transform="translate(1065,360)"><g stroke="#ffc46b" stroke-opacity=".6"><line x1="0" y1="0" x2="0" y2="70"/><line x1="40" y1="0" x2="40" y2="70"/><line x1="80" y1="0" x2="80" y2="70"/><line x1="120" y1="0" x2="120" y2="70"/></g>
+      <g transform="translate(44,8) rotate(90 16 26)"><rect width="32" height="52" rx="8" fill="#ff7a3d"/><rect x="5" y="10" width="22" height="12" rx="3" fill="#1d3550"/></g><path d="M64 70 q -10 20 -40 26" stroke="#8fd3ff" stroke-dasharray="4 5" fill="none"/></g>
+    <!-- hotspots -->
+    <g id="chs"></g>
+  </svg></div>
+  <div class="ecards" id="ecards"></div>
+
+  <div class="sub2 rv"><div class="k">The astronomer's perspective</div><h3>The same jobs, in a <em>telescope</em></h3>
+  <p>A telescope and a robot are built from modules that do the same jobs. Here they are side by side, with my projects on the robot side. Hover a row to see the pair.</p></div>
+  <p class="swipe">Swipe sideways to see the whole diagram →</p>
+  <div class="tr rv"><div class="trw"><div class="trin"><svg viewBox="0 0 1200 1000" role="img" aria-label="Telescope modules linked to robot modules, with my projects and how directly each skill transfers">
+    <rect x="30" y="20" width="400" height="950" rx="20" class="col"/><rect x="770" y="20" width="400" height="950" rx="20" class="col"/>
+    <text x="230" y="64" text-anchor="middle" class="h">A survey telescope</text><text x="970" y="64" text-anchor="middle" class="h">A robot or self-driving car</text>
+    <text x="600" y="64" text-anchor="middle" style="fill:#9aa6b2;font-size:13px">Shared skill</text>
+    <g id="trows"></g>
+  </svg>
+  <div class="trv">
+    <div class="fr"><div class="fb">This video plays here on the live site.</div>
+      <iframe src="https://www.youtube-nocookie.com/embed/7wV7z6om0o4" title="Diagnosing resonance and wheel slip with a Fourier transform" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </div></div></div>
+  <div class="trc">
+    <b>Signal chain and filtering: a representative example</b>
+    <p>How I used a Fourier transform to diagnose resonance and wheel slip on a robot. Astronomers use the same tool, from a variable star's period to periodic noise in a detector's readout.</p>
+  </div></div>
+  <div class="leg"><span>Telescope modules describe what such systems do, not work I have done on them.</span></div>
+
+</div></section>
+
+<style>
+#screen{padding:100px 0 90px;background:linear-gradient(180deg,transparent,rgba(255,122,61,.05),transparent)}
+#screen .head>p{color:var(--mute);max-width:46em;margin-top:16px}
+.ip{margin-top:34px;border:1px solid var(--line);border-radius:24px;background:#03060c;padding:8px}
+.ip svg{display:block;width:100%;height:auto}
+.ip text{font-family:"Inter Tight",sans-serif}
+.ip .sk{fill:#0d1828;stroke:rgba(255,255,255,.14)}
+.ip .skt{fill:#f3f1ec;font-size:15px;font-weight:600}
+.ip .pr rect{transition:stroke .2s}
+.ip .prt{fill:#f3f1ec;font-size:14px;font-weight:600}
+.ip .prs{fill:#9aa6b2;font-size:12px}
+.ip .e{fill:none;stroke-width:1.6;opacity:.35;transition:opacity .2s,stroke-width .2s}
+.ip .e.p{stroke:#ff7a3d}.ip .e.g{stroke:#8fd3ff}
+.ip.hl .e{opacity:.06}.ip.hl .e.on{opacity:1;stroke-width:3}
+.ip.hl .pr{opacity:.35}.ip.hl .pr.on{opacity:1}
+.ip .col{fill:#9aa6b2;font-size:13px}
+.ip .hd{font-family:"Instrument Serif",serif;font-size:26px}
+@media(max-width:760px){.ip{overflow-x:auto}.ip svg{min-width:900px}}
+</style>
+<section id="screen"><div class="wrap">
+  <div class="head rv"><div class="k">The screen</div><h2>Where the waves <em>meet</em></h2>
+  <p>In a two-slit experiment, a bright fringe is a place where waves from both slits arrive. Here, physics I learned (left) and engineering I practiced (right) arrive at the same projects. The bar under each project shows its share of physics (orange) and engineering (blue). Hover or tap one to see which waves reach it.</p></div>
+  <p class="swipe">Swipe sideways to see the whole diagram →</p>
+  <div class="ip rv" id="ip"><svg viewBox="0 0 1200 760" role="img" aria-label="Physics skills and engineering skills linked to the projects that used both">
+    <text x="150" y="40" text-anchor="middle" class="hd" style="fill:#ff7a3d">Physics</text>
+    <text x="600" y="40" text-anchor="middle" class="hd" style="fill:#f3f1ec">Interference</text>
+    <text x="1050" y="40" text-anchor="middle" class="hd" style="fill:#8fd3ff">Engineering</text>
+    <g id="ipg"></g>
+  </svg></div>
+</div></section>
+
+<style>
+#publications{padding:110px 0;background:linear-gradient(180deg,transparent,rgba(143,211,255,.04),transparent)}
+.pubs{list-style:none;padding:0;margin:40px 0 0}
+.pubs li a,.pubs li>div{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:20px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .3s,background .3s}
+.pubs li a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(255,122,61,.08),transparent)}
+.pubs .st{font-size:13px;font-weight:600;color:var(--ember)}
+.pubs .t{font-size:17px;font-weight:600;line-height:1.35;display:block;margin-bottom:3px;letter-spacing:-.005em}
+.pubs .a{color:var(--mute);font-size:14px}
+.pubs b{color:var(--ink);font-weight:600}
+.pubs li.ph>div{border-top:0;padding:26px 0 4px}.pubs li.ph .t{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(24px,2.4vw,30px)}
+.pubs .ar{justify-self:end;align-self:center;font-size:13px;font-weight:600;color:var(--ember);border:1px solid rgba(255,122,61,.55);border-radius:999px;padding:5px 14px;white-space:nowrap;transition:background .25s,color .25s}.pubs a:hover .ar{background:var(--ember);color:#160700}
+
+@media(max-width:640px){.pubs li a,.pubs li>div{grid-template-columns:1fr;gap:6px}.pubs .ar{justify-self:start}}
+</style>
+<section id="publications"><div class="wrap">
+  <div class="rv"><div class="k">Publications</div><h2>On <em>paper</em></h2>
+  <p style="color:var(--mute);margin-top:18px">Astrophysics first, then engineering papers and patents. Also on <a href="https://scholar.google.com/citations?user=ja3dEj4AAAAJ">Google Scholar</a>.</p></div>
+  <ul class="pubs">
+    <li class="rv ph"><div><span class="st"></span><span><span class="t" style="color:var(--ember)">Astrophysics</span></span><span></span></div></li>
+    <li class="rv"><a href="https://arxiv.org/abs/2611.14639"><span class="st">Under review, 2027</span><span><span class="t">Variations in the Extinction Curve at High Galactic Latitudes as seen by the Dark Energy Spectroscopic Instrument</span><span class="a"><b>Singh S. P.</b>, Schlafly E. F., et al. (2026). <i>The Astronomical Journal</i></span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><a href="https://doi.org/10.3847/1538-3881/aeb6b5"><span class="st">Published, 2026</span><span><span class="t">Optical–Infrared Extinction Variation in Nearby Molecular Clouds</span><span class="a">Hobson-Ritz M., <b>Singh S. P.</b>, Schlafly E. F., Mundy L., and Bolatto A. (2026). <i>The Astronomical Journal</i>, 172, 313</span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><div><span class="st">DESI review, 2027</span><span><span class="t">Galactic Extinction and Reddening from DESI Luminous Red Galaxies</span><span class="a">Lin Y., Zheng Z., Dawson K., Zhou R., Schlafly E. F., <b>Singh S. P.</b>, et al.</span></span><span></span></div></li>
+    <li class="rv"><div><span class="st">In preparation, 2027</span><span><span class="t">Impact of the Solar Cycle on Night-Sky Brightness for Ground-Based Optical Surveys: DECam and DESI</span><span class="a"><b>Singh S. P.</b>, Schlafly E. F., and Carpenter E. <i>Research Notes of the AAS</i></span></span><span></span></div></li>
+    <li class="rv ph"><div><span class="st"></span><span><span class="t" style="color:var(--ice)">Engineering</span></span><span></span></div></li>
+    <li class="rv"><a href="https://patents.google.com/patent/US11286144B2"><span class="st">Patent, 2022</span><span><span class="t">Soft robotic actuators for positioning, packaging, and assembling</span><span class="a">Lessing J., Harburg D. V., <b>Singh S. P.</b>, and Curhan J. U.S. Patent 11,286,144</span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><a href="https://patents.google.com/patent/US10889004B2"><span class="st">Patent, 2021</span><span><span class="t">Soft robotic grippers for cluttered grasping environments, high acceleration movements, food manipulation, and automated storage and retrieval systems</span><span class="a">Lessing J. A., Knopf R., Alcedo K., Harburg D. V., and <b>Singh S. P.</b> U.S. Patent 10,889,004</span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><a href="https://1drv.ms/b/c/319454b7fe200ac8/IQDICiD-t1SUIIAxSMADAAAAAdRtVj2W9ZuKnf8kDYcxhmA?e=cCglND"><span class="st">Thesis, 2015</span><span><span class="t">Investigation of Policy Improvement with Path Integrals for Application on a One-Legged Robot</span><span class="a"><b>Singh S. P.</b> M.S. thesis, University of Michigan (advisor: Prof. C. David Remy)</span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><a href="https://www.intechopen.com/chapters/18010"><span class="st">Book chapter, 2011</span><span><span class="t">Optimizing Feeding Systems</span><span class="a">Ghosh S. and <b>Singh S. P.</b> In <i>Assembly Line – Theory and Practice</i>, pp. 17–36. IntechOpen</span></span><span class="ar">Read →</span></a></li>
+    <li class="rv"><a href="https://ieeexplore.ieee.org/document/5442969"><span class="st">Conference, 2009</span><span><span class="t">Mathematical Performance Analysis of Reciprocating-Fork Hopper Feeder</span><span class="a"><b>Singh S. P.</b>, Ghosh S., Anju, and Khanna P. IEEE SCOReD 2009, Serdang, Malaysia</span></span><span class="ar">Read →</span></a></li>
+  </ul>
+</div></section>
+
+<style>
+#talks{padding:110px 0}
+#talks .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ember),var(--gold),var(--ice))}
+.talk{position:relative;padding:0 0 30px}
+.talk::before{content:"";position:absolute;left:-34px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ember);box-shadow:0 0 18px rgba(255,122,61,.8)}
+.talk .d{color:var(--gold);font-size:14px;font-weight:600}
+.talk .w{font-size:19px;margin-top:2px}
+.sticky{position:sticky;top:110px;align-self:start}
+.spot{margin-top:28px;max-width:340px}
+.yp{display:block;width:100%;padding:0;cursor:pointer;font:inherit}
+.yp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.yp:hover img{transform:scale(1.03)}
+.yp .pb{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 14px rgba(0,0,0,.5));transition:transform .2s}
+.yp:hover .pb{transform:translate(-50%,-50%) scale(1.08)}
+.spot .k2{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:8px}
+.spot .fr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#02050a}
+.spot .fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.spot .fr .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;padding:16px;text-align:center}
+.talk .w a{font-size:13px;font-weight:600;color:var(--ember);text-decoration:none;border:1px solid rgba(255,122,61,.55);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.talk .w a:hover{background:var(--ember);color:#160700}
+@media(max-width:860px){#talks .wrap{grid-template-columns:1fr}.sticky{position:static}}
+</style>
+<section id="talks"><div class="wrap">
+  <div class="sticky rv"><div class="k">Talks</div><h2>On <em>stage</em></h2><p style="color:var(--mute);margin-top:18px">"Variations in the Extinction Curve as seen by DESI," from group meetings to the DESI Collaboration Meeting.</p>
+    <div class="spot" id="spot"><div class="k2">1-minute spotlight talk<br>DESI 2025 Collaboration Meeting</div>
+      <button class="fr yp" data-yt="7LvESXQRsuI" aria-label="Play the 1-minute spotlight talk"><img src="assets/spotlight.jpg" alt="Sarv presenting at the DESI 2025 Collaboration Meeting"><span class="pb" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff0033"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span></button>
+    </div></div>
+  <div class="tl" id="talklist"></div>
+</div></section>
+
+<style>
+#outreach{position:relative;padding:110px 0;background:linear-gradient(rgba(4,7,13,.82),rgba(4,7,13,.92)),url(assets/band-stars.jpg) center/cover fixed}
+.vlab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}.vlab span{font-family:"Instrument Serif",serif;font-size:clamp(26px,3vw,36px)}.vlab span:first-child{color:var(--ember)}.vlab span:last-child{color:var(--ice)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:14px}
+.vid{border-radius:22px;overflow:hidden;background:rgba(10,16,28,.8);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.vid:hover{transform:translateY(-6px);border-color:rgba(255,122,61,.5)}
+.frame{position:relative;aspect-ratio:16/9;background:#02050a}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:20px;text-align:center}
+.art{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 30% 30%,rgba(143,211,255,.35),transparent 55%),radial-gradient(circle at 75% 70%,rgba(255,122,61,.35),transparent 55%),#07101c;font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.1}
+.art i{color:var(--gold)}
+.vid .tx{padding:28px;display:flex;flex-direction:column;flex:1}
+.vid h3{font-size:clamp(32px,3.4vw,44px);margin:8px 0 12px}
+.vid p{color:#d6dce1;font-size:16px}
+.btn{align-self:flex-start;margin-top:auto;background:var(--ember);color:#160700;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:999px;transition:background .25s}
+.btn:hover{background:var(--gold);color:#160700}
+@media(max-width:860px){.vlab{display:none}.vids{grid-template-columns:1fr}#outreach{background-attachment:scroll}}
+</style>
+<section id="outreach"><div class="wrap">
+  <div class="rv"><div class="k">Outreach</div><h2>Teaching forces <em>clarity</em></h2></div>
+  <div class="vlab"><span>Astronomy</span><span>Engineering</span></div>
+  <div class="vids">
+    <div class="vid rv">
+      <div class="frame"><div class="fb">This episode plays here on the live site.</div>
+        <iframe src="https://www.youtube-nocookie.com/embed/5fwRuizZtKE" title="Galactic Embers Podcast: Dr. Eddie Schlafly, Mapping the Universe" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="tx"><div class="k">Astronomy · since 2024</div><h3>The Galactic Embers Podcast</h3>
+        <p>Conversations with astronomers and explainer videos that make astrophysics accessible to the public. Shown: "Mapping the Universe," my second conversation with Dr. Eddie Schlafly.</p>
+        <a class="btn" href="https://www.youtube.com/channel/UCEGOkfhkY_e3jdiTwlmJONA">Watch the podcast</a></div>
+    </div>
+    <div class="vid rv">
+      <div class="frame"><div class="fb">This video plays here on the live site.</div><iframe src="https://www.youtube-nocookie.com/embed/PiLwzDJMSrQ" title="Engineering explainer video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="tx"><div class="k">Engineering · since 2024</div><h3>Engineering explainers</h3>
+        <p>Short- and long-form videos teaching engineering concepts in robotics, embedded systems and power electronics.</p>
+        <a class="btn" href="https://www.youtube.com/c/SarvParteekSingh">Watch on YouTube</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#about{padding:110px 0}
+.ab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
+.ab .body p{color:#dbe0e4;max-width:40em}
+.side{position:sticky;top:110px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:30px}
+.side h3{font-size:32px;margin-bottom:12px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.side li b{display:block;font-weight:600}
+.side li span{color:var(--mute)}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:32px}.side{position:static}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="rv"><div class="k">About</div><h2>Asking <em>why</em></h2></div>
+  <div class="ab">
+    <div class="body rv">
+      <p>As a child, I answered almost everything my mother taught me with "why?" Eventually I came to see physics as the "why" behind all other fields. So while I enjoyed engineering, I kept returning to physics.</p>
+      <p>Being away from academia left a void, so throughout my engineering career I kept attending courses and seminars: graduate courses in controls and robotics at MIT, which I fit around my working hours, and later in Berkeley, Toronto and New Delhi. I also started engineering and math clubs at several companies, discussing everything from Cantor's infinities to chaos theory.</p>
+      <p>In 2016, Einstein's biography struck me: his work came not from being a prodigy but from a curious mind unafraid to question authority. Inspired by his Olympia Academy, I formed a three-person group to study math, the <em>Desi</em> (Indian) Olympia Academy. More biographies pulled me into particle physics and cosmology. I met an MIT postdoc, we discussed Feynman diagrams using straws at a coffee shop in Cambridge, and soon afterward I joined him on the DarkLight project.</p>
+      <p>In 2021, I founded a consulting firm, which gave me the flexibility to pursue physics more rigorously. On my MIT mentor's advice, I started part-time graduate coursework in applied physics at Johns Hopkins. To find research, I flew to Baltimore and met PhD students, which led me to Dr. Eddie Schlafly at the Space Telescope Science Institute.</p>
+      <p>I also enjoy creating learning opportunities for others, through mentoring, my podcast and my engineering videos. When I am not doing engineering or physics, I love adventure sports: snowboarding, canyoneering, rafting, scuba diving, tobogganing, via ferrata, ziplining, mountain biking, rappelling, and many I am yet to explore!</p>
+    </div>
+    <aside class="side rv">
+      <h3>At a glance</h3>
+      <ul>
+        <li><b>Johns Hopkins University</b><span>M.S. Applied Physics (in progress)</span></li>
+        <li><b>University of Michigan</b><span>M.S.E. Mechanical Engineering, 2015</span></li>
+        <li><b>University of Delhi (NSIT)</b><span>B.E. Manufacturing &amp; Automation, 2011</span></li>
+        <li><b>Space Telescope Science Institute</b><span>Director's Research Fund, 2025–2026</span></li>
+        <li><b>Engineering</b><span>Robotics and controls at Alert Innovation, Gatik, Ocado and Soft Robotics; founder of a consulting firm</span></li>
+      </ul>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+footer{position:relative;padding:140px 0 40px;background:linear-gradient(180deg,var(--bg),rgba(4,7,13,.55) 40%,rgba(4,7,13,.85)),url(assets/band-dust.jpg) center/cover;overflow:hidden}
+footer h2{font-size:clamp(56px,10vw,140px)}
+footer .mail{display:inline-block;margin-top:26px;font-family:"Instrument Serif",serif;font-size:clamp(26px,3.4vw,44px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ember);padding-bottom:4px}
+footer .mail:hover{color:var(--gold);border-color:var(--gold)}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-top:90px;font-size:14px;color:#c9d0d6}
+footer .bot a{color:#c9d0d6}
+</style>
+<footer><div class="wrap">
+  <h2 class="rv">Let's <em>talk</em></h2>
+  <a class="mail rv" href="mailto:sarvparteek@gmail.com">sarvparteek@gmail.com</a>
+  <div class="bot"><span>© 2026 Sarv Parteek Singh · Ann Arbor, Michigan · Images: Cosmic Cliffs in Carina, JWST (NASA, ESA, CSA, STScI)</span>
+  <span><a href="assets/Sarv_Parteek_Singh_CV.pdf" target="_blank" rel="noopener">CV</a> · <a href="https://github.com/sarvparteek">GitHub</a> · <a href="https://scholar.google.com/citations?user=ja3dEj4AAAAJ">Scholar</a> · <a href="https://www.linkedin.com/in/sarvparteek/">LinkedIn</a> · <a href="https://www.youtube.com/channel/UCEGOkfhkY_e3jdiTwlmJONA">YouTube · Astronomy</a> · <a href="https://www.youtube.com/c/SarvParteekSingh">YouTube · Engineering</a></span></div>
+</div></footer>
+
+<script>
+{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ticker
+  const tk=['DESI','Space Telescope Science Institute','Johns Hopkins','DECam','APOGEE','WISE','Legacy Surveys','Machine learning','Robotics'];
+  const t1=tk.map(w=>`<span>${w}</span><i></i>`).join('');
+  document.getElementById('tick').innerHTML=t1+t1;
+
+  // talks
+  const talks=[
+    ["Early 2027","Pan-Experiment Galactic Science Group journal club (invited)"],
+    ["Feb 2, 2026","DESI Milky Way Survey telecon (invited)"],
+    ["Dec 16, 2025","Slepian group, University of Florida (invited)"],
+    ["Dec 10, 2025","DESI 2025 Collaboration Meeting, Tucson: 1-minute spotlight talk <a href=\"#spot\">▶ Watch</a>"],
+    ["Dec 8, 2025","DESI 2025 Collaboration Meeting, Tucson: Milky Way Survey science updates"],
+    ["Oct 30, 2025","Interstellar Medium (ISM*) group, Space Telescope Science Institute"],
+    ["May 15, 2025","DESI Milky Way Survey telecon"]
+  ];
+  document.getElementById('talklist').innerHTML=talks.map(([d,w])=>`<div class="talk rv"><div class="d">${d}</div><div class="w">${w}</div></div>`).join('');
+
+  // reveal + count-up
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-n]').forEach(n=>{const v=+n.dataset.n,s=n.dataset.s,dec=v%1?1:0,t0=performance.now();
+      const step=t=>{const k=Math.min(1,(t-t0)/1400),f=1-(1-k)**3;n.textContent=(v*f).toFixed(dec)+s;if(k<1)requestAnimationFrame(step)};
+      still?n.textContent=v.toFixed(dec)+s:requestAnimationFrame(step)})}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // universe map: stars and galaxies
+  {let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;let h='';
+   for(let i=0;i<260;i++){const x=r()*1200,y=50+r()*500,a=.15+r()*.6,s=.4+r()**3*1.6;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="#fff" opacity="${a.toFixed(2)}"/>`}
+   for(let i=0;i<46;i++){const x=640+r()*240,y=150+r()*260;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+r()*1.6).toFixed(2)}" fill="#ffe2bd" opacity=".85"/>`}
+   document.getElementById('ustars').innerHTML=h;let g='';
+   for(let i=0;i<34;i++){const x=910+r()*260,y=70+r()*170,rx=3+r()*5;g+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.55).toFixed(1)}" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#ff9c78" opacity=".8"/>`}
+   document.getElementById('ugal').innerHTML=g;}
+  // telescope <-> robot rows
+  {const R=[
+    ['Optics','mirrors, lenses, structure','—','',"Optical design",[],0],
+    ['Pointing and tracking','keep the target centered','Steering and path following','stay on the planned path','Closed-loop control',['Gatik · Alert Innovation','Steer Tech (via Parchol)'],2],
+    ['Guiding','correct drift from guide stars','State estimation','fuse sensors into position','Estimation and sensor fusion',['Alert Innovation'],2],
+    ['Fiber positioners','thousands of tiny robots','Drive actuators and trajectories','smooth, time-optimal motion','Precision motion control',['Alert Innovation · Ocado','University of Michigan M.S. thesis'],2],
+    ['Detector readout','photons to digital counts','Sensors and readout','encoders, IMUs, accelerometers','Signal chain and filtering',['Alert Innovation','Statcon Electronics (via Parchol)'],2],
+    ['Instrument control software','sequencing and firmware','Embedded firmware','real-time C++ on hardware','Real-time embedded code',['Alert Innovation · Soft Robotics','Statcon Electronics & Powtech (via Parchol)'],2],
+    ['Calibration','characterize the system','System identification','sine sweeps, Bode plots','System identification',['Alert Innovation','University of Michigan Mechatronics Labs'],2],
+    ['Data reduction','pipeline to science','Telemetry and machine learning','data to decisions','Data analysis and ML',['DESI · Alert Innovation','University of Michigan M.S. thesis'],2],
+    ['Observatory operations','nights, faults, recovery','Field deployment','recovery and root cause','Diagnostics',['Alert Innovation · Statcon Electronics & Powtech','Parchol · Steer Tech · Ocado · Amazon Robotics'],2]];
+   let c='';R.forEach(([a,as,b,bs,k,p,d],i)=>{const y=96+i*96;
+    c+=`<g class="row"><rect x="50" y="${y}" width="360" height="84" rx="12" class="m"/><text x="70" y="${y+36}" class="mt">${a}</text><text x="70" y="${y+56}" class="ms">${as}</text>`;
+    c+=`<path d="M410 ${y+42} C 520 ${y+42}, 680 ${y+42}, 790 ${y+42}" class="link" style="${d?'':'stroke-dasharray:4 6;opacity:.3'}"/><rect x="${600-k.length*3.4-12}" y="${y+29}" width="${k.length*6.8+24}" height="26" rx="13" fill="#04070d" stroke="rgba(143,211,255,.5)"/><text x="600" y="${y+47}" text-anchor="middle" style="fill:#d6eefc;font-size:12px">${k}</text>`+(i===4?`<path d="M${600+k.length*3.4+12} ${y+42} H 735 V 985 H 600 V 1000" class="vlink"/><circle cx="${600+k.length*3.4+12}" cy="${y+42}" r="3.5" fill="#8fd3ff"/>`:'');
+    c+=b==='—'?`<rect x="790" y="${y}" width="360" height="84" rx="12" class="m" style="stroke-dasharray:5 5"/><text x="810" y="${y+47}" class="ms">No direct experience yet</text>`:`<rect x="790" y="${y}" width="360" height="84" rx="12" class="m"/><text x="810" y="${y+24}" class="mt">${b}</text><text x="810" y="${y+41}" class="ms">${bs}</text>`+p.map((l,j)=>`<text x="810" y="${y+60+j*15}" class="pj">${l}</text>`).join('');
+    c+='</g>'});
+   document.getElementById('trows').innerHTML=c;}
+  // two-slit wave
+  {const cv=document.getElementById('wave'),x=cv.getContext('2d');let W,H,img,off,ox,t0=performance.now();
+   const GW=240,GH=100;off=document.createElement('canvas');off.width=GW;off.height=GH;ox=off.getContext('2d');img=ox.createImageData(GW,GH);
+   const bx=.42,s1=.3,s2=.7,sx=.88,lam=.085,k=2*Math.PI/lam;
+   function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+   function frame(now){const t=still?0:(now-t0)/1000*1.6,A=W/H,D=img.data;
+     for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const u=i/GW,v=j/GH;let a;
+       if(u<bx)a=Math.cos(k*u*A-t);else if(u<sx){const r1=Math.hypot((u-bx)*A,v-s1),r2=Math.hypot((u-bx)*A,v-s2);a=(Math.cos(k*r1-t)/Math.sqrt(r1+.08)+Math.cos(k*r2-t)/Math.sqrt(r2+.08))*.3}else a=0;
+       const e=Math.max(0,a)**1.6*(u<bx?.45:1),q=(j*GW+i)*4;D[q]=Math.min(255,4+e*255);D[q+1]=Math.min(255,7+e*125);D[q+2]=Math.min(255,13+e*50);D[q+3]=255}
+     ox.putImageData(img,0,0);x.imageSmoothingEnabled=true;x.drawImage(off,0,0,W,H);
+     // barrier
+     x.fillStyle='#22324a';const bw=W*.006,gap=H*.06;x.fillRect(bx*W-bw/2,0,bw,s1*H-gap/2);x.fillRect(bx*W-bw/2,s1*H+gap/2,bw,(s2-s1)*H-gap);x.fillRect(bx*W-bw/2,s2*H+gap/2,bw,H);
+     // screen intensity
+     x.fillStyle='#0a1220';x.fillRect(sx*W,0,W*(1-sx),H);
+     for(let j=0;j<H;j+=2){const v=j/H,L=(sx-bx)*A,r1=Math.hypot(L,v-s1),r2=Math.hypot(L,v-s2),I=Math.cos(k*(r1-r2)/2)**2*Math.exp(-((v-.5)**2)/.12);
+       x.fillStyle=`rgba(255,${Math.round(150+80*I)},${Math.round(80+60*I)},${I})`;x.fillRect(sx*W,j,W*.02+I*W*(1-sx-.04),2)}
+     if(!still)requestAnimationFrame(frame)}
+   new ResizeObserver(()=>{size();if(still)frame(0)}).observe(cv);size();requestAnimationFrame(frame);}
+  // engineering chain + cards
+  {const P=[
+    {id:'e-umich',ic:'i-hopper',hx:115,hy:340,lx:90,ly:258,nm:'Hopping robot',co:'University of Michigan · M.S.E. thesis',
+     ctx:'A series-elastic, one-legged hopping robot in the Robotics and Motion Lab.',
+     did:'Modeled its hybrid dynamics with Poincaré maps and applied PI², a reinforcement-learning method built on stochastic optimal control and Feynman path integrals, to cut its energy cost. I chose the optional thesis track and did research every semester, advised by Prof. C. David Remy.',
+     nums:[['2+ yr','graduate research'],['PI²','reinforcement learning']],src:['M.S. thesis','https://1drv.ms/b/c/319454b7fe200ac8/IQDICiD-t1SUIIAxSMADAAAAAdRtVj2W9ZuKnf8kDYcxhmA?e=cCglND']},
+    {id:'e-mech',ic:'i-lab',hx:72,hy:362,lx:20,ly:212,nm:'Mechatronics labs',co:'University of Michigan',
+     ctx:'Projects across two graduate mechatronics labs, where every controller had to work on real hardware.',
+     did:'Modeled and built controllers for magnetic levitation, an inverted pendulum, DC and stepper motors, and CNC feed drives, all verified on hardware (LabVIEW, Simulink). Tested adaptive cruise control and automatic steering through hardware-in-the-loop simulation on an embedded controller.',
+     nums:[['2','graduate labs'],['HIL','embedded-controller testing']],src:null},
+    {id:'e-soft',ic:'i-gripper',hx:244,hy:378,lx:190,ly:236,nm:'Soft grippers',co:'Soft Robotics',
+     ctx:'Soft, air-powered grippers that pick delicate items such as food without crushing them.',
+     did:'Led the Qt/C++ software and C firmware for 1 kHz closed-loop pneumatic control, with power-on self-test, fault detection and recovery, and EMC compliance, under medical-device processes. Co-inventor on two U.S. patents.',
+     nums:[['1 kHz','pressure control loop'],['2','U.S. patents']],src:['Oxipital AI (formerly Soft Robotics)','https://www.oxipitalai.com/']},
+    {id:'e-eth',ic:'i-exo',hx:305,hy:380,lx:250,ly:540,nm:'Wearable chair',co:'ETH Zurich · noonee',
+     ctx:'The Chairless Chair: a leg exoskeleton that locks at the knee so a factory worker can sit anywhere.',
+     did:'Built a Lagrangian model with constraint forces (Mathematica) to simulate the joint forces during walking and sitting. I chose a Lagrangian formulation because it extends easily to fluid (dashpot), electrical and magnetic elements.',
+     nums:[],src:['noonee and the Chairless Chair','https://robohub.org/noonee-the-chairless-chair']},
+    {id:'e-amzn',ic:'i-drive',hx:463,hy:400,lx:380,ly:248,nm:'Drive-unit robots',co:'Amazon Robotics',
+     ctx:'Fleets of mobile robots that carry shelves to workers in fulfillment centers.',
+     did:'Troubleshot and upgraded robot firmware, FPGA and hardware in live fulfillment centers, and found a firmware bug behind 190 robot failures a day across 53 robot floors.',
+     nums:[['190/day','failures traced to one bug'],['53','robot floors affected']],src:['10 years of Amazon Robotics','https://www.aboutamazon.com/news/operations/10-years-of-amazon-robotics-how-robots-help-sort-packages-move-product-and-improve-safety']},
+    {id:'e-kindred',ic:'i-arm',hx:634,hy:368,lx:565,ly:268,nm:'Parcel induction',co:'Ocado · Kindred INDUCT',
+     ctx:'A robot arm that picks parcels from a pile and places each into a moving sorter tray.',
+     did:'Designed the placement algorithms (Go, C++), setting their parameters by physics modeling and statistical analysis. Later, on the motion platform team, worked on release timing and an active pneumatic "blow-off" release, and led three of the four recovery stages of a customer deployment, including root-cause analysis of misplaced parcels.',
+     nums:[['95%+','in-slot placement accuracy']],src:['Kindred INDUCT announcement','https://www.businesswire.com/news/home/20220322005260/en']},
+    {id:'e-gatik',ic:'i-truck',hx:800,hy:436,lx:730,ly:376,nm:'Self-driving box trucks',co:'Gatik',
+     ctx:'Autonomous box trucks running fixed "middle-mile" routes between warehouses and stores.',
+     did:'As Senior Software Engineer, Controls, redesigned the lateral controller that steers the truck (a Linear-Quadratic Regulator, LQR) and the longitudinal controller that sets its speed (proportional-integral-derivative, PID), adding an acceleration-level loop to the PID. Calibrated the non-linear throttle and brake response by multivariate regression on vehicle data, and built Python/MATLAB tools that plot vehicle-log variables to diagnose field events.',
+     nums:[['−80%','steering oscillation'],['−60%','tracking error']],src:['Gatik box trucks','https://gatik.ai/news/press-releases/gatik-debuts-first-ever-autonomous-box-truck-fleet-to-move-the-middle-mile/']},
+    {id:'e-alert',ic:'i-store',hx:990,hy:341,lx:910,ly:258,nm:'Grocery robots',co:'Alert Innovation · Walmart',
+     ctx:'Alphabot: robots that drive horizontally and climb vertically through a storage grid to fetch grocery orders.',
+     did:'Built the first working robot motion controller after three failed attempts: a MIMO controller over drive-level loops, modeled with Laplace transforms and identified by sine-sweep tests. Added an FFT-based, encoder-only slip detector, a time-optimal trajectory generator, state observers with sensor fusion, and a fleet-wide diagnostics suite.',
+     nums:[['~50%','faster motion'],['−97.5%','analysis time'],['15 → 0','monthly failures from cross-coupling']],src:['Walmart on Alphabot','https://corporate.walmart.com/news/2020/01/08/how-walmarts-alphabot-is-helping-to-revolutionize-online-grocery-pickup-and-delivery']},
+    {id:'e-steer',ic:'i-car',hx:1125,hy:395,lx:1070,ly:330,nm:'Self-parking cars',co:'Steer Tech (via Parchol)',
+     ctx:'Automated parking: cars that drive themselves through a lot and into a space.',
+     did:'Designed a geometric path-stitching algorithm (Python, C++) that blends pre-mapped paths, replacing sharp 90° corners (which would need an instantaneous change in heading) with smooth turns the car can follow. Also analyzed field data to propose ramp and slope compensation in the motion controller, and deployed an agile project-management framework across the company.',
+     nums:[['90° → smooth','corners in pre-mapped paths']],src:['Steer Tech on automated parking','https://newsroom.arm.com/blog/steer-autonomous-parking']},
+    {id:'e-statcon',ic:'i-solar',hx:261,hy:148,lx:300,ly:96,nm:'Power for the chain',co:'Statcon Electronics · Statcon Powtech',sh:'Statcon Electronics & Powtech',
+     ctx:'Power electronics: solar inverters, energy storage and battery chargers, including for railways.',
+     did:'Remote and on-device monitoring of power-electronics products, communication with the solar inverter\'s battery management system (BMS), and an embedded system that auto-calibrates inverter firmware against precision meters. Also gave an internal talk on data-driven engineering and product development (2024).',
+     nums:[['−84%','instrument calibration time']],src:[['Statcon Electronics','https://sindia.co.in'],['Statcon Powtech','https://powtech.in']]},
+    {id:'e-parchol',nomap:1,ic:'i-solar',nm:'AI for power electronics',co:'Parchol · Founder & CEO',
+     ctx:'Parchol is the consulting company I founded in 2021, focused on AI-powered robotics. Clients include Steer Tech and Statcon.',
+     did:'Architected and directed AI projects for Statcon Electronics and Statcon Powtech, including anomaly detection on fielded solar-inverter telemetry and ML models that find early fault signs in over a million battery-charger records. Parchol was selected as a Band 1 and Band 2 supplier on Canada\'s federal AI Source List (2026).',
+     nums:[['>1M','charger records'],['~150','chargers monitored'],['Band 1 & 2','Canada AI Source List']],src:['Parchol','https://parchol.ai']}
+  ];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let g='';P.forEach(p=>{if(p.nomap)return;g+=`<a class="hs2" href="#${p.id}" aria-label="${esc(p.nm+', '+p.co)}"><circle class="pl" cx="${p.hx}" cy="${p.hy}" r="9"/><circle class="rg" cx="${p.hx}" cy="${p.hy}" r="9"/><circle cx="${p.hx}" cy="${p.hy}" r="3.5" fill="#ffc46b"/>`+
+     `<line x1="${p.hx}" y1="${p.ly>p.hy?p.hy+9:p.hy-9}" x2="${p.lx+8}" y2="${p.ly>p.hy?p.ly-30:p.ly+6}" stroke="#8fd3ff" stroke-opacity=".55"/><text class="lt" x="${p.lx}" y="${p.ly-16}">${esc(p.nm)}</text><text class="lc" x="${p.lx}" y="${p.ly}">${esc(p.sh||p.co.split(' · ')[0])}</text></a>`});
+  document.getElementById('chs').innerHTML=g;
+  {let sd=5;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;let st='';for(let i=0;i<90;i++)st+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*230).toFixed(0)}" r="${(.4+r()).toFixed(1)}" fill="#fff" opacity="${(.15+r()*.5).toFixed(2)}"/>`;document.getElementById('cstars').innerHTML=st}
+  const CR={'e-gatik':['Gatik','https://gatik.ai/news/press-releases/gatik-and-walmart-achieve-fully-driverless-deliveries-in-a-first-for-autonomous-trucking-industry-worldwide'],'e-alert':['Walmart','https://corporate.walmart.com/news/2020/01/08/how-walmarts-alphabot-is-helping-to-revolutionize-online-grocery-pickup-and-delivery'],'e-soft':['Soft Robotics (mGrip and SRCU now sold by Schmalz)','https://www.schmalz.com/en/vacuum-technology-for-automation/vacuum-components/area-gripping-systems-and-end-effectors/finger-grippers/finger-grippers-mgrip/control-modules-srcu-codrive-722892'],'e-amzn':['Amazon Robotics (Kiva Systems)','https://en.wikipedia.org/wiki/Amazon_Robotics'],'e-kindred':['Kindred via Business Wire','https://www.businesswire.com/news/home/20220322005260/en/Kindred-Announces-INDUCT-AI-Powered-Robotic-Workcell-Automating-Parcel-Post-E-Commerce-Induction-to-Fill-Workforce-Gaps'],'e-steer':['STEER Tech via Technical.ly','https://technical.ly/startups/steer-tech-wants-to-help-your-car-to-park-itself/'],'e-eth':['noonee','https://noonee.com/en-us/products/chairless-chair']};
+  const PH={'e-umich':'umich','e-mech':'mechatronics','e-soft':'soft','e-eth':'eth','e-amzn':'amazon','e-kindred':'kindred','e-gatik':'gatik','e-alert':'alert','e-steer':'steer','e-parchol':'parchol','e-statcon':'statcon'};
+  document.getElementById('ecards').innerHTML=P.map(p=>`<article class="ec rv" id="${p.id}"><figure class="ph"><img src="assets/eng/${PH[p.id]}.jpg" alt="">${CR[p.id]?`<figcaption><a href="${CR[p.id][1]}">Image: ${esc(CR[p.id][0])}</a></figcaption>`:''}</figure><svg class="ic" viewBox="0 0 120 80" aria-hidden="true"><use href="#${p.ic}"/></svg><div class="co">${esc(p.co)}</div><h4>${esc(p.nm)}</h4><div class="ctx">${esc(p.ctx)}</div><div class="did">${esc(p.did)}</div>${p.nums.length?`<div class="nums">${p.nums.map(([a,b])=>`<span><b>${esc(a)}</b>${esc(b)}</span>`).join('')}</div>`:''}${p.src?`<div class="srcs">${(Array.isArray(p.src[0])?p.src:[p.src]).map(([t,u])=>`<a class="src" href="${u}">${esc(t)} →</a>`).join('')}</div>`:''}</article>`).join('');
+  document.querySelectorAll('.ec .ph img').forEach(im=>{const ok=()=>im.parentNode.classList.add('ok');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.parentNode.remove())}});}
+  // interference: skills -> projects
+  {const PS=['Mechanics and dynamics','Electromagnetism','Statistics and data analysis','Galactic and extragalactic|astrophysics','Atmospheric and solar physics'],
+        ES=['Control and estimation','Machine learning','Signal processing and system ID','Firmware and mechatronics','Visualization and diagnostics'];
+   const PR=[['Mechatronics lab projects','Michigan',[0,1],[0,2,3]],['Hopping-robot thesis','Michigan',[0,2],[0,1]],['Chairless Chair model','ETH Zurich',[0],[3]],
+     ['Grocery-robot motion control','Alert Innovation',[0,1],[0,2,3,4]],['Box-truck controllers','Gatik',[0,2],[0,4]],['Parcel placement','Ocado · Kindred',[0,2],[3]],
+     ['R(V) from 3.3 M stars','DESI · first author',[2,3],[1,4]],['Dust in molecular clouds','APOGEE · second author',[2,3],[1]],['Dust maps for galaxies','DESI · co-author',[2,3],[4]],
+     ['Solar cycle and the night sky','DECam · first author',[2,4],[2]],['Power electronics: embedded and AI','Statcon Electronics · Statcon Powtech',[1,2],[0,1,2,3]]];
+   const py=i=>110+i*150,ey=i=>110+i*150,ry=i=>66+i*62;let h='';
+   PR.forEach(([n,s,pp,ee],k)=>{pp.forEach(i=>h+=`<path class="e p" data-k="${k}" d="M280 ${py(i)} C 380 ${py(i)}, 360 ${ry(k)+24}, 455 ${ry(k)+24}"/>`);ee.forEach(i=>h+=`<path class="e g" data-k="${k}" d="M920 ${ey(i)} C 820 ${ey(i)}, 840 ${ry(k)+24}, 745 ${ry(k)+24}"/>`)});
+   const tx=(t,x,y)=>{const l=t.split('|');return l.length>1?`<text class="skt" x="${x}" y="${y-5}" text-anchor="middle">${l[0]}<tspan x="${x}" dy="19">${l[1]}</tspan></text>`:`<text class="skt" x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`};
+   PS.forEach((t,i)=>h+=`<g><rect class="sk" x="30" y="${py(i)-30}" width="250" height="60" rx="12" style="stroke:#ff7a3d"/>${tx(t,155,py(i))}</g>`);
+   ES.forEach((t,i)=>h+=`<g><rect class="sk" x="920" y="${ey(i)-30}" width="250" height="60" rx="12" style="stroke:#8fd3ff"/><text class="skt" x="1045" y="${ey(i)+5}" text-anchor="middle">${t}</text></g>`);
+   PR.forEach(([n,s,pp,ee],k)=>{const y=ry(k),b=Math.min(1,(pp.length+ee.length)/5);
+     const f=pp.length/(pp.length+ee.length),wp=Math.round(290*f);h+=`<g class="pr" data-k="${k}" tabindex="0" style="cursor:pointer"><clipPath id="cp${k}"><rect x="455" y="${y}" width="290" height="50" rx="12"/></clipPath><g clip-path="url(#cp${k})"><rect x="455" y="${y}" width="290" height="50" fill="#0d1828"/><rect x="455" y="${y+45}" width="${wp}" height="5" fill="#ff7a3d"/><rect x="${455+wp}" y="${y+45}" width="${290-wp}" height="5" fill="#8fd3ff"/></g><rect x="455" y="${y}" width="290" height="50" rx="12" fill="none" stroke="rgba(255,255,255,.16)"/><text class="prt" x="600" y="${y+20}" text-anchor="middle">${n}</text><text class="prs" x="600" y="${y+36}" text-anchor="middle">${s}</text></g>`});
+   const ip=document.getElementById('ip'),g=document.getElementById('ipg');g.innerHTML=h;
+   const TG=['e-mech','e-umich','e-eth','e-alert','e-gatik','e-kindred','p-stars','p-clouds','p-galaxies','p-sky','e-statcon'],go=k=>{const t=document.getElementById(TG[k]);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+TG[k])}};
+   const on=k=>{ip.classList.add('hl');g.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k==k))},off=()=>ip.classList.remove('hl');
+   g.querySelectorAll('.pr').forEach(p=>{p.addEventListener('pointerenter',()=>on(p.dataset.k));p.addEventListener('pointerleave',off);p.addEventListener('focus',()=>on(p.dataset.k));p.addEventListener('blur',off);p.addEventListener('click',()=>go(p.dataset.k));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(p.dataset.k)}})});}
+  // project panels
+  const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;fo.unobserve(f)}}),{rootMargin:'400px'});
+  document.querySelectorAll('.viz iframe').forEach(f=>fo.observe(f));
+  document.querySelectorAll('.viz').forEach(v=>v.querySelectorAll('.vt button').forEach(b=>b.addEventListener('click',()=>{v.classList.toggle('fig',b.dataset.m==='fig');v.querySelectorAll('.vt button').forEach(o=>o.setAttribute('aria-pressed',o===b))})));
+  document.querySelectorAll('.trw,.ip,.chain').forEach(w=>{const c=()=>{if(w.scrollWidth>w.clientWidth+4)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2};c();addEventListener('load',()=>setTimeout(c,300))});
+  addEventListener('message',e=>{const h=e.data&&e.data.vizH;if(!h)return;document.querySelectorAll('.viz iframe').forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.min(6000,Math.max(300,h))+'px'})});
+  document.querySelectorAll('.ec.rv,.talk.rv').forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});
+  // nav + parallax
+  const nav=document.getElementById('nav'),hb=document.getElementById('heroBg');
+  addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);if(!still&&y<1200)hb.style.transform=`translateY(${y*.35}px) scale(${1+y*.0003})`},{passive:true});
+
+  // cursor glow + card tilt
+  const gl=document.getElementById('glow');
+  if(!still&&matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',e=>{gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px'});
+    document.querySelectorAll('.tilt').forEach(c=>{
+      c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+      c.addEventListener('pointerleave',()=>c.style.transform='');
+    });
+  }
+
+  // starfield
+  const c=document.getElementById('sky'),x=c.getContext('2d');let S=[],mx=0,my=0;
+  function size(){const d=Math.min(devicePixelRatio||1,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(c.clientWidth*c.clientHeight/5000);S=Array.from({length:n},()=>({x:Math.random()*c.clientWidth,y:Math.random()*c.clientHeight,z:Math.random(),p:Math.random()*6.28,s:.4+Math.random()**3*1.8}))}
+  const sky=new ResizeObserver(size);sky.observe(c);
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function frame(t){x.clearRect(0,0,c.clientWidth,c.clientHeight);
+    for(const s of S){const a=still?.8:.45+.55*Math.sin(t/900*(.5+s.z)+s.p)**2,px=s.x-mx*24*s.z,py=s.y-my*16*s.z;
+      x.globalAlpha=a;x.fillStyle=s.z>.85?'#ffd9b8':s.z<.15?'#cfe6ff':'#fff';x.beginPath();x.arc(px,py,s.s,0,6.283);x.fill()}
+    x.globalAlpha=1;if(!still)requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+
+}
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.yp');if(!b)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';const d=document.createElement('div');d.className='fr';d.appendChild(f);b.replaceWith(d)});
+</script>
+</body>
+</html>
