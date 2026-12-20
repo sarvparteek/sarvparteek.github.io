@@ -830,7 +830,7 @@ footer .bot a{color:#c9d0d6}
    const PR=[['Mechatronics lab projects','Michigan',[0,1],[0,2,3]],['Hopping-robot thesis','Michigan',[0,2],[0,1]],['Chairless Chair model','ETH Zurich',[0],[3]],
      ['Grocery-robot motion control','Alert Innovation',[0,1],[0,2,3,4]],['Box-truck controllers','Gatik',[0,2],[0,4]],['Parcel placement','Ocado · Kindred',[0,2],[3]],
      ['R(V) from 3.3 M stars','DESI · first author',[2,3],[1,4]],['Dust in molecular clouds','APOGEE · second author',[2,3],[1]],['Dust maps for galaxies','DESI · co-author',[2,3],[4]],
-     ['Solar cycle and the night sky','DECam · first author',[2,4],[2]],['Power electronics: embedded and AI','Statcon Electronics · Statcon Powtech',[1,2],[0,1,2,3]]];
+     ['Solar cycle and the night sky','DECam · first author',[2,4],[2]],['Power electronics: embedded and AI','Statcon Electronics & Powtech · Parchol',[1,2],[0,1,2,3]]];
    const py=i=>110+i*150,ey=i=>110+i*150,ry=i=>66+i*62;let h='';
    PR.forEach(([n,s,pp,ee],k)=>{pp.forEach(i=>h+=`<path class="e p" data-k="${k}" d="M280 ${py(i)} C 380 ${py(i)}, 360 ${ry(k)+24}, 455 ${ry(k)+24}"/>`);ee.forEach(i=>h+=`<path class="e g" data-k="${k}" d="M920 ${ey(i)} C 820 ${ey(i)}, 840 ${ry(k)+24}, 745 ${ry(k)+24}"/>`)});
    const tx=(t,x,y)=>{const l=t.split('|');return l.length>1?`<text class="skt" x="${x}" y="${y-5}" text-anchor="middle">${l[0]}<tspan x="${x}" dy="19">${l[1]}</tspan></text>`:`<text class="skt" x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`};
