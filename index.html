@@ -103,14 +103,15 @@ nav .links a:hover::after{right:0}
 .stats .wrap{display:grid;grid-template-columns:1.9fr 1.9fr .8fr .8fr .8fr;gap:24px}
 .stats span{white-space:nowrap}
 .stats .wrap>div{text-align:center}
+.stats .inv{display:block;font-weight:inherit}
 .stats strong{display:block;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(40px,4.6vw,64px);line-height:1.05;background:linear-gradient(120deg,var(--gold),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats span{color:var(--mute);font-size:14px}
-@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.stats span{white-space:normal}.stats span br{display:none}.stats .wrap>div:first-child,.stats .wrap>div:nth-child(2){grid-column:1/-1}}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.stats span{white-space:normal}.stats span br{display:none}.stats .wrap>div:first-child,.stats .wrap>div:nth-child(2),.stats .wrap>div:nth-child(5){grid-column:1/-1}}
 </style>
 <section class="stats"><div class="wrap">
   <div class="rv"><strong data-n="12" data-s=" yr">0</strong><span>of industry engineering: <br>controls, firmware and AI for robots, <br>self-driving cars and power electronics</span></div>
   <div class="rv"><strong data-n="9" data-s=" yr">0</strong><span>of physics study and research: self-study, <br>instrumentation at MIT, master's at JHU, <br>astrophysics research at STScI</span></div>
-  <div class="rv"><strong data-n="6" data-s="">0</strong><span>research talks <br>in astronomy <br>+1 invited, early 2027</span></div>
+  <div class="rv"><strong data-n="6" data-s="">0</strong><span>research talks <br>in astronomy<b class="inv">+1 invited, early 2027</b></span></div>
   <div class="rv"><strong data-n="4" data-s="">0</strong><span>countries <br>worked in</span></div>
   <div class="rv"><strong data-n="55" data-s="">0</strong><span>people <br>mentored</span></div>
 </div></section>
@@ -148,7 +149,7 @@ nav .links a:hover::after{right:0}
 .ch::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--x,85%) 20%,var(--tint),transparent 60%);pointer-events:none}
 .ch.e{--tint:rgba(255,122,61,.14)}.ch.g{--tint:rgba(255,196,107,.12);--x:10%}.ch.i{--tint:rgba(143,211,255,.11)}.ch.v{--tint:rgba(190,150,255,.11);--x:10%}
 .ch .wrap{position:relative}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:34px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-bottom:34px}
 .ch h3{font-size:clamp(38px,5vw,64px);margin:12px 0 14px}
 .ch .meta{color:var(--mute);font-size:15px}
 .ch p{color:#d6dce1}
@@ -703,8 +704,8 @@ footer .bot a{color:#c9d0d6}
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ticker
-  const tk=['DESI','Space Telescope Science Institute','Johns Hopkins','DECam','APOGEE','WISE','Legacy Surveys','Machine learning','Robotics'];
-  const t1=tk.map(w=>`<span>${w}</span><i></i>`).join('');
+  const tk=['Johns Hopkins','Space Telescope Science Institute','Robotics','Machine Learning','DESI','DECam','APOGEE','Legacy Imaging Surveys','*Gaia','*WISE','*Planck'];
+  const t1=tk.map(w=>w[0]==='*'?`<span><em>${w.slice(1)}</em></span><i></i>`:`<span>${w}</span><i></i>`).join('');
   document.getElementById('tick').innerHTML=t1+t1;
 
   // talks
