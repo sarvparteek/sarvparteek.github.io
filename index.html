@@ -53,8 +53,11 @@ nav .links a:hover::after{right:0}
 .hero .pre{display:flex;align-items:center;gap:16px;margin-bottom:18px}
 .hero .pre img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--ember)}
 .hero .pre span{font-size:15px;color:#e8ebee}
+.hero .pre .aff{white-space:nowrap;font-size:inherit}
 .hero h1{font-size:clamp(52px,min(11vw,15vh),170px);line-height:.88;text-shadow:0 4px 60px rgba(0,0,0,.6)}
 .hero h1 span{display:block}
+.hero .nm{display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
+.hero .nm img.me{width:clamp(110px,calc(min(11vw,15vh)*1.7),290px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--ember);box-shadow:0 10px 50px rgba(0,0,0,.55),0 0 0 8px rgba(255,122,61,.12);flex:none}
 .rot{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,3.2vw,42px);margin:18px 0 18px;color:#e8ebee}
 
 .hero .lede{max-width:46em;font-size:clamp(16px,1.6vw,19px);color:#dfe4e8;margin-bottom:26px}
@@ -70,8 +73,8 @@ nav .links a:hover::after{right:0}
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="shade"></div>
   <div class="wrap">
-    <div class="pre"><img src="assets/headshot.jpg" alt="Portrait of Sarv Parteek Singh"><span>Astrophysics researcher and engineer<br>DESI Collaboration · Space Telescope Science Institute</span></div>
-    <h1><span>Sarv Parteek</span><span><em>Singh</em></span></h1>
+    <div class="pre"><span>Astrophysics researcher and engineer<br><span class="aff">Johns Hopkins University ·</span> <span class="aff">Space Telescope Science Institute ·</span> <span class="aff">DESI Collaboration</span></span></div>
+    <div class="nm"><h1><span>Sarv Parteek</span><span><em>Singh</em></span></h1><img class="me" src="assets/portrait.jpg" alt="Portrait of Sarv Parteek Singh"></div>
     <div class="rot">Curious about the Universe at every scale, and the instruments that let us see it.</div>
     <p class="lede">I want to understand the physics of the Universe by bringing together instrumentation, observation and modeling. My research so far follows dust and light along the line of sight: interstellar dust measured with stars and galaxies, in diffuse and dense regions, and how the solar cycle brightens the night sky for ground-based surveys. It builds on more than a decade of engineering in robotics, controls and machine learning.</p>
     <div class="chips">
